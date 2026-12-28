@@ -1,3 +1,9 @@
+# 3.8.1-beta.4
+
+- Home Assistant traduit les noms des capteurs de contact et d’autoprotection selon leur classe. L’appareil conserve le libellé de la zone fourni par le panneau.
+- Le capteur d’autoprotection utilise la classe native `tamper`. Les identifiants uniques, les sujets MQTT et les valeurs publiées restent inchangés.
+- Les classes configurées dans la bêta 3 sont conservées. Aucune nouvelle option à remplir.
+
 # 3.8.1-beta.3
 
 - Nouvelle option `PRT3_ZONE_CLASSES` pour choisir les classes des capteurs par numéro ou plage de zones. Les zones sans attribution conservent la classe `motion`.

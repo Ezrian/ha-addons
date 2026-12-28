@@ -54,12 +54,18 @@ def check():
         panel = DetectedPanel(None, "PRT3", "N/A", "test")
         factory = MQTTAutodiscoveryEntityFactory("test/availability", Device(panel))
         for number, expected in ((2, "door"), (3, "motion"), (6, "door")):
-            zone = {"id": number, "key": f"zone_{number}"}
+            zone = {"id": number, "key": f"zone_{number}", "label": f"Zone {number}"}
             contact = factory.make_zone_status_binary_sensor(zone, "open").serialize()
             tamper = factory.make_zone_status_binary_sensor(zone, "tamper").serialize()
             assert contact["device_class"] == expected
-            assert "device_class" not in tamper
-        print("PRT3 zone classes and padded probe OK")
+            assert tamper["device_class"] == "tamper"
+            for prop, payload in (("open", contact), ("tamper", tamper)):
+                assert "name" not in payload
+                assert payload["device"]["name"] == f"Zone {number}"
+                assert payload["unique_id"] == f"paradox_test_zone_zone_{number}_{prop}"
+                assert payload["state_topic"] == f"{options['MQTT_BASE_TOPIC']}/states/zones/zone_{number}/{prop}"
+                assert (payload["payload_on"], payload["payload_off"]) == ("True", "False")
+        print("PRT3 native naming, MQTT identity, zone classes and padded probe OK")
         path.write_text(json.dumps(dict(options, PRT3_SERIAL_BAUD=38400)))
         try:
             Config().load(str(path))
