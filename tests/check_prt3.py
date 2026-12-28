@@ -1,6 +1,7 @@
 """Check the installed PAI package with simulated Supervisor options."""
 
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -8,6 +9,7 @@ from paradox.config import Config, PRT3_DEVICE_CLASSES
 from paradox.connections.prt3.connection import PRT3SerialConnection
 from paradox.hardware.prt3.adapter import partition_status_from_area
 from paradox.hardware.prt3.event import PRT3Event
+from paradox.hardware.prt3.panel import PRT3Panel
 from paradox.hardware.prt3.parser import parse_line
 from paradox.interfaces.mqtt.basic import BasicMQTTInterface
 from paradox.interfaces.mqtt.entities.device import Device
@@ -21,6 +23,7 @@ def check():
     root = Path(__file__).resolve().parents[1] / "pai_enhanced"
     app = json.loads((root / "config.json").read_text(encoding="utf-8"))
     options = app["options"]
+    assert os.environ["PAI_ENHANCED_VERSION"] == app["version"]
     assert options.keys() == app["schema"].keys()
     assert options.keys() <= Config.DEFAULTS.keys()
     assert app["schema"]["PRT3_SERIAL_BAUD"] == "int(9600,57600)"
@@ -66,6 +69,24 @@ def check():
                 assert payload["state_topic"] == f"{options['MQTT_BASE_TOPIC']}/states/zones/zone_{number}/{prop}"
                 assert (payload["payload_on"], payload["payload_off"]) == ("True", "False")
         print("PRT3 native naming, MQTT identity, zone classes and padded probe OK")
+        path.write_text(json.dumps(dict(options, PRT3_MAX_ZONES=6, LIMITS={"zone": "1-3,6"})))
+        core.cfg.load(str(path))
+        driver = PRT3Panel(core.Paradox())
+        assert list(driver._zone_ids()) == [1, 2, 3, 6]
+        assert driver.parse_message(b"RR002COOOO") is None
+        assert driver.parse_message(b"RZ002COOOO").zone == 2
+        stats = driver.diagnostics.snapshot()
+        assert stats["invalid_frames"] == 1
+        sensors = [sensor.serialize() for sensor in factory.make_prt3_diagnostics()]
+        assert len(sensors) == len(stats) == 6
+        assert {s["value_template"] for s in sensors} == {
+            "{{ value_json." + key + " }}" for key in stats
+        }
+        for sensor in sensors:
+            assert sensor["entity_category"] == "diagnostic"
+            assert sensor["state_topic"] == f"{options['MQTT_BASE_TOPIC']}/diagnostics/prt3"
+            assert "command_topic" not in sensor
+        print(f"PRT3 Enhanced {app['version']} filtering and six diagnostics OK")
         path.write_text(json.dumps(dict(options, PRT3_SERIAL_BAUD=38400)))
         try:
             Config().load(str(path))
