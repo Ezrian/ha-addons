@@ -11,6 +11,24 @@ Version expérimentale réservée aux essais du PRT3 ASCII. La validation sur ma
 5. Renseigner les identifiants du courtier MQTT dans les options. Réserver le préfixe MQTT à cette instance. Restreindre l’accès aux commandes aux clients autorisés.
 6. Démarrer manuellement et vérifier le débit indiqué dans le journal. Comparer les états reçus aux indications du clavier avant d’activer des automatisations.
 
+## Classes des capteurs par zone
+
+Dans **Configuration**, ouvrir **Classes des capteurs par zone** et ajouter une ligne par groupe. Saisir les numéros du panneau et sélectionner la classe dans la liste. En mode YAML, remplacer uniquement la section `PRT3_ZONE_CLASSES`. Cet exemple fictif attribue la classe porte aux zones 2, 4, 5 et 6, et fenêtre à la zone 10.
+
+```yaml
+PRT3_ZONE_CLASSES:
+  - zones: '2,4-6'
+    device_class: door
+  - zones: '10'
+    device_class: window
+```
+
+Les numéros doivent être compris entre 1 et 192, sans doublons ni plages inversées. PAI vérifie ces règles au démarrage. Les limites de lecture et le filtre `LIMITS.zone` restent indépendants. Utiliser `PRT3_ZONE_CLASSES: []` pour revenir aux classes de la bêta 2.
+
+Enregistrer puis redémarrer l’application pour republier la découverte MQTT. Vérifier la classe de l’entité `open` et l’état du contact dans Home Assistant. Les identifiants, les sujets MQTT et le capteur de sabotage restent inchangés.
+
+Une classe modifie la présentation du contact. PAI peut aussi signaler un contact ouvert en cas de sabotage. Vérifier le comportement du détecteur avant de choisir une classe de sécurité ou de modifier une automatisation. La classe `problem` permet de signaler un problème sans en préciser la cause.
+
 ## États attendus au clavier
 
 | Situation | État Home Assistant | Libellé français de Home Assistant 2026.12.4 |

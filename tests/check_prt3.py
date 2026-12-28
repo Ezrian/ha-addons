@@ -4,12 +4,15 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from paradox.config import Config
+from paradox.config import Config, PRT3_DEVICE_CLASSES
 from paradox.connections.prt3.connection import PRT3SerialConnection
 from paradox.hardware.prt3.adapter import partition_status_from_area
 from paradox.hardware.prt3.event import PRT3Event
 from paradox.hardware.prt3.parser import parse_line
 from paradox.interfaces.mqtt.basic import BasicMQTTInterface
+from paradox.interfaces.mqtt.entities.device import Device
+from paradox.interfaces.mqtt.entities.factory import MQTTAutodiscoveryEntityFactory
+from paradox.data.model import DetectedPanel
 from paradox.interfaces.mqtt.homeassistant import HomeAssistantMQTTInterface
 import paradox.paradox as core
 
@@ -23,10 +26,15 @@ def check():
     assert app["schema"]["PRT3_SERIAL_BAUD"] == "int(9600,57600)"
     assert options["PRT3_SERIAL_BAUD"] == 57600
     assert options["CONNECTION_TYPE"] == "PRT3"
+    assert options["PRT3_ZONE_CLASSES"] == []
+    assert app["schema"]["PRT3_ZONE_CLASSES"] == [
+        {"zones": "str", "device_class": "list(" + "|".join(PRT3_DEVICE_CLASSES) + ")"}
+    ]
     assert not any(options[k] for k in ("PRT3_USER_CODE", "MQTT_USERNAME", "MQTT_PASSWORD"))
     assert BasicMQTTInterface and HomeAssistantMQTTInterface
     # Verify the installed wheel includes the state fixes alongside 57600 baud.
     assert partition_status_from_area(parse_line("RA001AOOOOAO"))["audible_alarm"]
+    assert parse_line("\x00\x00RA001DOOOOOO") == parse_line("RA001DOOOOOO")
     assert PRT3Event.from_prt3(parse_line("G064N000A001")).change["exit_delay"] is False
     assert PRT3Event.from_prt3(parse_line("G014N001A001")).change["arm_stay"] is False
     with TemporaryDirectory() as folder:
@@ -40,6 +48,18 @@ def check():
             assert connection.port_path == options["PRT3_SERIAL_PORT"]
             assert not core.cfg.IP_INTERFACE_ENABLE
             print(f"PRT3 OK at {baud} baud")
+        groups = [{"zones": "2,4-6", "device_class": "door"}]
+        path.write_text(json.dumps(dict(options, PRT3_ZONE_CLASSES=groups)))
+        core.cfg.load(str(path))
+        panel = DetectedPanel(None, "PRT3", "N/A", "test")
+        factory = MQTTAutodiscoveryEntityFactory("test/availability", Device(panel))
+        for number, expected in ((2, "door"), (3, "motion"), (6, "door")):
+            zone = {"id": number, "key": f"zone_{number}"}
+            contact = factory.make_zone_status_binary_sensor(zone, "open").serialize()
+            tamper = factory.make_zone_status_binary_sensor(zone, "tamper").serialize()
+            assert contact["device_class"] == expected
+            assert "device_class" not in tamper
+        print("PRT3 zone classes and padded probe OK")
         path.write_text(json.dumps(dict(options, PRT3_SERIAL_BAUD=38400)))
         try:
             Config().load(str(path))

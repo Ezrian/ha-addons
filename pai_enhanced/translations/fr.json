@@ -1,5 +1,19 @@
 {
   "configuration": {
+    "PRT3_ZONE_CLASSES": {
+      "name": "Classes des capteurs par zone",
+      "description": "Ajouter une ligne par groupe de zones. Les zones sans classe conservent la détection de mouvement. Enregistrer puis redémarrer l’application.",
+      "fields": {
+        "zones": {
+          "name": "Numéros de zones",
+          "description": "Exemple numérique 2,4-6. Chaque zone doit apparaître une seule fois."
+        },
+        "device_class": {
+          "name": "Classe Home Assistant",
+          "description": "Modifie la présentation du contact ouvert. Vérifier la signification du contact avant de choisir une classe de sécurité."
+        }
+      }
+    },
     "PRT3_SERIAL_PORT": {
       "name": "Port série du PRT3",
       "description": "Vérifier le chemin dans le matériel de Home Assistant. Préférer /dev/serial/by-id/ si disponible."
