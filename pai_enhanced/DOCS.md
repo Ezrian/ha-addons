@@ -25,9 +25,18 @@ PRT3_ZONE_CLASSES:
 
 Les numéros doivent être compris entre 1 et 192, sans doublons ni plages inversées. PAI vérifie ces règles au démarrage. Les limites de lecture et le filtre `LIMITS.zone` restent indépendants. Utiliser `PRT3_ZONE_CLASSES: []` pour revenir aux classes de la bêta 2.
 
-Enregistrer puis redémarrer l’application pour republier la découverte MQTT. Vérifier la classe de l’entité `open` et l’état du contact dans Home Assistant. Les identifiants, les sujets MQTT et le capteur de sabotage restent inchangés.
+Enregistrer puis redémarrer l’application pour republier la découverte MQTT. Vérifier la classe de l’entité `open` et l’état du contact dans Home Assistant. Les identifiants uniques, les sujets MQTT et les valeurs publiées restent inchangés.
 
 Une classe modifie la présentation du contact. PAI peut aussi signaler un contact ouvert en cas de sabotage. Vérifier le comportement du détecteur avant de choisir une classe de sécurité ou de modifier une automatisation. La classe `problem` permet de signaler un problème sans en préciser la cause.
+
+## Noms des entités et autoprotection
+
+Depuis la bêta 4, l’appareil porte le nom de la zone et [Home Assistant nomme les entités selon leur classe](https://www.home-assistant.io/integrations/mqtt/#naming-of-mqtt-entities). Pour une zone de mouvement, la fiche en français présente deux capteurs.
+
+- **Mouvement** (`open`) indique l’état du contact.
+- **Manipulation** (`tamper`) indique que le panneau signale une atteinte à l’autoprotection de la zone. La disponibilité de ce signal dépend du détecteur, du câblage et de la configuration du panneau.
+
+Pour la mise à jour, conserver les options et les entités MQTT existantes. Un nom personnalisé dans Home Assistant peut continuer à s’afficher. Dans ce cas, vérifier le nom personnalisé dans les paramètres de l’entité. Le nom complet peut aussi inclure le nom de l’appareil selon la vue.
 
 ## États attendus au clavier
 
