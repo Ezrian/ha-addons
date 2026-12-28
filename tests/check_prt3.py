@@ -6,6 +6,9 @@ from tempfile import TemporaryDirectory
 
 from paradox.config import Config
 from paradox.connections.prt3.connection import PRT3SerialConnection
+from paradox.hardware.prt3.adapter import partition_status_from_area
+from paradox.hardware.prt3.event import PRT3Event
+from paradox.hardware.prt3.parser import parse_line
 from paradox.interfaces.mqtt.basic import BasicMQTTInterface
 from paradox.interfaces.mqtt.homeassistant import HomeAssistantMQTTInterface
 import paradox.paradox as core
@@ -22,6 +25,10 @@ def check():
     assert options["CONNECTION_TYPE"] == "PRT3"
     assert not any(options[k] for k in ("PRT3_USER_CODE", "MQTT_USERNAME", "MQTT_PASSWORD"))
     assert BasicMQTTInterface and HomeAssistantMQTTInterface
+    # Verify the installed wheel includes the state fixes alongside 57600 baud.
+    assert partition_status_from_area(parse_line("RA001AOOOOAO"))["audible_alarm"]
+    assert PRT3Event.from_prt3(parse_line("G064N000A001")).change["exit_delay"] is False
+    assert PRT3Event.from_prt3(parse_line("G014N001A001")).change["arm_stay"] is False
     with TemporaryDirectory() as folder:
         path = Path(folder) / "options.json"
         for baud in (57600, 9600, 19200):
