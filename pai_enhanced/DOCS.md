@@ -11,6 +11,20 @@ Version expérimentale réservée aux essais du PRT3 ASCII. La validation sur ma
 5. Renseigner les identifiants du courtier MQTT dans les options. Réserver le préfixe MQTT à cette instance. Restreindre l’accès aux commandes aux clients autorisés.
 6. Démarrer manuellement et vérifier le débit indiqué dans le journal. Comparer les états reçus aux indications du clavier avant d’activer des automatisations.
 
+## États attendus au clavier
+
+| Situation | État Home Assistant | Libellé français de Home Assistant 2026.12.4 |
+| --- | --- | --- |
+| Désarmement confirmé | `disarmed` | Désactivée |
+| Délai de sortie signalé par le PRT3 | `arming` | Activation |
+| Armement absent confirmé | `armed_away` | Activée (absence) |
+| Armement présent confirmé | `armed_home` | Activée (présence) |
+| Alarme active | `triggered` | Déclenchée |
+
+Le module doit transmettre le début du délai pour que l’état intermédiaire apparaisse. L’application ne calcule pas de compte à rebours. Un simple message « prêt » ne termine pas le délai. Une confirmation de désarmement au clavier ramène l’état à `disarmed`. Si le panneau omet cette confirmation pendant une annulation, une lecture « désarmé » seule ne permet pas de distinguer une annulation d’un délai encore en cours.
+
+Lors des essais, comparer le clavier et l’historique Home Assistant pendant les utilisations habituelles. Vérifier aussi le passage du mode présent au mode absent après désarmement. Ne pas provoquer d’alarme pour tester la remontée des états.
+
 ## Commandes et confidentialité
 
 Un code saisi dans `PRT3_USER_CODE` est conservé dans les options de l’application. En YAML, le placer entre guillemets pour préserver les zéros initiaux. La saisie à chaque commande reste à développer. Avec un code vide, PAI refuse le désarmement mais peut demander un armement rapide si le panneau le permet.
