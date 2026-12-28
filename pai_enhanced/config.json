@@ -1,7 +1,7 @@
 {
   "name": "Paradox Alarm Interface Enhanced",
   "slug": "pai_enhanced",
-  "version": "3.8.1-beta.2",
+  "version": "3.8.1-beta.3",
   "description": "Pont MQTT pour le module Paradox PRT3 en mode ASCII.",
   "url": "https://github.com/Ezrian/ha-addons/tree/beta/pai_enhanced",
   "arch": ["amd64", "aarch64"],
@@ -16,6 +16,7 @@
     "PRT3_SERIAL_BAUD": 57600,
     "PRT3_MAX_AREAS": 1,
     "PRT3_MAX_ZONES": 96,
+    "PRT3_ZONE_CLASSES": [],
     "PRT3_MAX_USERS": 0,
     "PRT3_COMM_TIMEOUT": 10,
     "PRT3_USER_CODE": "",
@@ -34,6 +35,12 @@
     "PRT3_SERIAL_BAUD": "int(9600,57600)",
     "PRT3_MAX_AREAS": "int(1,8)",
     "PRT3_MAX_ZONES": "int(0,192)",
+    "PRT3_ZONE_CLASSES": [
+      {
+        "zones": "str",
+        "device_class": "list(motion|door|window|opening|problem|safety|moisture|smoke|carbon_monoxide|heat)"
+      }
+    ],
     "PRT3_MAX_USERS": "int(0,999)",
     "PRT3_COMM_TIMEOUT": "int(1,60)",
     "PRT3_USER_CODE": "password(0,6)?",

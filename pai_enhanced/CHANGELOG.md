@@ -1,3 +1,9 @@
+# 3.8.1-beta.3
+
+- Nouvelle option `PRT3_ZONE_CLASSES` pour choisir les classes des capteurs par numéro ou plage de zones. Les zones sans attribution conservent la classe `motion`.
+- Conservation des identifiants MQTT, des valeurs et des entités de sabotage.
+- Le pilote ignore les octets nuls qui précèdent une trame PRT3. La vérification des indicateurs d’état reste active.
+
 # 3.8.1-beta.2
 
 - Lecture des indicateurs de mémoire, de programmation, d’alarme active et de stroboscope aux positions du protocole PRT3.
