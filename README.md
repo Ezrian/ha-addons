@@ -1,14 +1,14 @@
 # Applications Home Assistant d’Ezrian
 
-Ce dépôt accueillera des applications pour Home Assistant OS. Aucune version installable n’est encore publiée.
+Cette branche contient une application expérimentale pour Home Assistant OS. Aucune version stable n’est publiée.
 
 ## Paradox Alarm Interface Enhanced
 
-La première application prévue reliera un panneau Paradox à Home Assistant par MQTT. Elle s’appuiera sur le [fork de PAI](https://github.com/Ezrian/pai) pour prendre en charge le module PRT3 en mode ASCII à 57 600 bauds.
+L’application utilise le [fork de PAI](https://github.com/Ezrian/pai/pull/1) basé sur la version 3.8.1. Elle relie un module PRT3 ASCII à MQTT à 9 600, 19 200 ou 57 600 bauds.
 
-Avant la première publication, les essais porteront sur la remontée des états de zones et de partition, notamment après un armement en mode absent au clavier.
+Les états d’alarme et les transitions après un armement au clavier restent à valider sur matériel. Voir le [guide des essais](pai_enhanced/DOCS.md).
 
-Le code du pilote se trouve dans le fork. Ce dépôt servira à construire et à distribuer l’application Home Assistant.
+Le Dockerfile construit l’application à partir d’une révision précise du fork. La vérification automatisée lance les tests Linux et charge la configuration dans le conteneur final sans ouvrir de port série ni contacter de courtier MQTT.
 
 - [Projet PAI d’origine](https://github.com/ParadoxAlarmInterface/pai)
 - [Application Home Assistant d’origine](https://github.com/ParadoxAlarmInterface/hassio-repository)

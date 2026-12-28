@@ -1,0 +1,20 @@
+{
+  "configuration": {
+    "PRT3_SERIAL_PORT": {
+      "name": "Port série du PRT3",
+      "description": "Vérifier le chemin dans le matériel de Home Assistant. Préférer /dev/serial/by-id/ si disponible."
+    },
+    "PRT3_SERIAL_BAUD": {
+      "name": "Débit du PRT3 en bauds",
+      "description": "Saisir 9600, 19200 ou 57600 selon le module. PAI refuse les valeurs intermédiaires."
+    },
+    "PRT3_USER_CODE": {
+      "name": "Code utilisateur du panneau",
+      "description": "Facultatif. Le désarmement nécessite un code enregistré. Sans code, l’armement rapide peut rester disponible."
+    },
+    "PRT3_MAX_ZONES": {
+      "name": "Dernier numéro de zone à interroger",
+      "description": "Utiliser le numéro le plus élevé, même si la numérotation comporte des interruptions."
+    }
+  }
+}
