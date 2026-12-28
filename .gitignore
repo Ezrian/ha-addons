@@ -1,0 +1,17 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+secrets.yaml
+options.json
+pai.conf
+pai.yaml
+*.key
+*.pem
+
+# Local test data and logs
+/data/
+*.log
+*.log.*
+.venv/
+__pycache__/
