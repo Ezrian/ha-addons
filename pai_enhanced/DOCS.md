@@ -11,6 +11,25 @@ Version expérimentale réservée aux essais du PRT3 ASCII. La validation sur ma
 5. Renseigner les identifiants du courtier MQTT dans les options. Réserver le préfixe MQTT à cette instance. Restreindre l’accès aux commandes aux clients autorisés.
 6. Démarrer manuellement et vérifier le débit indiqué dans le journal. Comparer les états reçus aux indications du clavier avant d’activer des automatisations.
 
+## Vérifier la communication du PRT3
+
+Après la mise à jour, conserver les options et vérifier la ligne `PAI Enhanced 3.8.1-beta.5` dans le journal. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
+
+Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT → PRT3**. Les six capteurs de diagnostic se mettent à jour à la fin de chaque cycle de lecture.
+
+| Capteur | Valeur |
+| --- | --- |
+| Connection uptime | Durée de la connexion série actuelle en secondes |
+| Last communication | Heure de la dernière trame valide reçue, hors refus et tampon plein |
+| Reconnections | Nombre de reconnexions série réussies après la première connexion |
+| Failed reads | Lectures périodiques de partition ou de zone sans réponse exploitable après deux tentatives pour délai dépassé ou tampon plein |
+| Invalid frames | Trames non vides rejetées par le décodeur |
+| Last poll duration | Durée du dernier cycle de lecture en secondes, nouvelle tentative comprise |
+
+Les trois compteurs repartent de zéro au redémarrage de l’application. Une trame invalide peut être suivie d’une lecture réussie. Dans ce cas, seul le compteur de trames invalides augmente. Un refus explicite du panneau termine la demande sans nouvelle tentative. Les commandes de contrôle ne sont jamais répétées automatiquement.
+
+Pour suivre la communication, vérifier que **Last communication** avance. Un état conservé dans MQTT peut dater d’un cycle précédent. En cas de doute, vérifier l’état au clavier physique.
+
 ## Classes des capteurs par zone
 
 Dans **Configuration**, ouvrir **Classes des capteurs par zone** et ajouter une ligne par groupe. Saisir les numéros du panneau et sélectionner la classe dans la liste. En mode YAML, remplacer uniquement la section `PRT3_ZONE_CLASSES`. Cet exemple fictif attribue la classe porte aux zones 2, 4, 5 et 6, et fenêtre à la zone 10.

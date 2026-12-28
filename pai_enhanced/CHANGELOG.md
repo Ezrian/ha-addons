@@ -1,3 +1,10 @@
+# 3.8.1-beta.5
+
+- Le pilote applique `LIMITS.zone` avant de demander les libellés et les états des zones. Il avertit si la durée mesurée du cycle dépasse l’intervalle prévu.
+- En cas de délai dépassé ou de tampon plein, le pilote effectue une seconde tentative pour les lectures périodiques des partitions et des zones. Les commandes d’armement et de désarmement restent limitées à un seul envoi.
+- Les événements reçus juste après une réponse ne sollicitent plus les attentes déjà terminées. Le client MQTT reçoit ses paramètres avant le lancement de sa boucle réseau.
+- Le journal affiche la version de PAI Enhanced. Six capteurs de diagnostic en lecture seule apparaissent sous PRT3. Aucune nouvelle option à remplir.
+
 # 3.8.1-beta.4
 
 - Home Assistant traduit les noms des capteurs de contact et d’autoprotection selon leur classe. L’appareil conserve le libellé de la zone fourni par le panneau.
