@@ -1,0 +1,27 @@
+name: PRT3 Linux
+on:
+  pull_request:
+    branches: [beta, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run PAI tests in Linux
+        run: docker build --progress=plain --target test pai_enhanced
+      - name: Build the runtime image
+        run: docker build --progress=plain -t pai-enhanced:test pai_enhanced
+      - name: Check the packaged driver without hardware or networking
+        run: |
+          docker run --rm --network none \
+            -v "$PWD/pai_enhanced:/check/pai_enhanced:ro" \
+            -v "$PWD/tests:/check/tests:ro" \
+            pai-enhanced:test /opt/pai/bin/python /check/tests/check_prt3.py
