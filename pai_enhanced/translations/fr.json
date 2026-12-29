@@ -26,6 +26,10 @@
       "name": "Débit du PRT3 en bauds",
       "description": "Saisir 9600, 19200 ou 57600 selon le module. PAI refuse les valeurs intermédiaires."
     },
+    "PRT3_EXIT_DELAY": {
+      "name": "Délai de sortie (secondes)",
+      "description": "Saisir la durée du décompte du clavier (120 par défaut). Si le PRT3 ne confirme pas la fin de l’armement, PAI attend ce délai avant de se fier à une lecture du panneau. La valeur 0 autorise la première lecture. Ce réglage ne modifie pas le panneau."
+    },
     "PRT3_USER_CODE": {
       "name": "Code utilisateur du panneau",
       "description": "Facultatif. Le désarmement nécessite un code enregistré. Sans code, l’armement rapide peut rester disponible."
