@@ -1,3 +1,11 @@
+# 3.8.1-beta.6
+
+- **Avant la mise à jour**, vérifier les automatisations et les cartes qui utilisent `Connection uptime`. Son identifiant reste le même. Sa valeur dans Home Assistant devient la date et l’heure de début de connexion. Le champ MQTT brut `uptime` reste en secondes. Voir le [guide de migration](DOCS.md).
+- La section Diagnostic regroupe désormais huit entités, dont `PAI Status`. Des icônes identifient les compteurs et le statut. Les autres capteurs gardent les icônes natives.
+- Le nouveau compteur `Recovered reads` mesure les lectures d’état réussies à la deuxième tentative. La fréquence des lectures et les commandes d’alarme restent inchangées.
+- La fiche PRT3 affiche la version du connecteur PAI Enhanced.
+- Le journal distingue un arrêt demandé d’une perte de liaison imprévue. Le niveau de journalisation est configurable et reste à `INFO` par défaut.
+
 # 3.8.1-beta.5
 
 - Le pilote applique `LIMITS.zone` avant de demander les libellés et les états des zones. Il avertit si la durée mesurée du cycle dépasse l’intervalle prévu.

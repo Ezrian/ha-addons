@@ -11,24 +11,43 @@ Version expérimentale réservée aux essais du PRT3 ASCII. La validation sur ma
 5. Renseigner les identifiants du courtier MQTT dans les options. Réserver le préfixe MQTT à cette instance. Restreindre l’accès aux commandes aux clients autorisés.
 6. Démarrer manuellement et vérifier le débit indiqué dans le journal. Comparer les états reçus aux indications du clavier avant d’activer des automatisations.
 
+## Passer de la bêta 5 à la bêta 6
+
+Conserver les options et les entités MQTT. **Connection uptime** garde son identifiant et adopte la classe `timestamp`. Home Assistant reçoit la date et l’heure de la connexion série réussie en UTC. Cette valeur reste fixe jusqu’à la prochaine connexion. L’interface peut l’afficher en temps relatif.
+
+Avant la mise à jour, vérifier les cartes et les automatisations qui lisent des secondes sur cette entité. Pour une condition « connecté depuis au moins cinq minutes », utiliser par exemple ce modèle en remplaçant l’identifiant par celui de l’entité locale.
+
+```jinja
+{% set debut = as_timestamp(states('sensor.prt3_connection_uptime'), none) %}
+{{ debut is not none and as_timestamp(now()) - debut >= 300 }}
+```
+
+Le message JSON sur `<MQTT_BASE_TOPIC>/diagnostics/prt3` conserve le champ numérique `uptime` pour les clients MQTT existants. Home Assistant lit le champ `connected_since`. Les autres champs incluent désormais `recovered_reads`.
+
 ## Vérifier la communication du PRT3
 
-Après la mise à jour, conserver les options et vérifier la ligne `PAI Enhanced 3.8.1-beta.5` dans le journal. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
+Vérifier la ligne `PAI Enhanced 3.8.1-beta.6` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
 
-Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT → PRT3**. Les six capteurs de diagnostic se mettent à jour à la fin de chaque cycle de lecture.
+Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT → PRT3**. La version logicielle « PAI Enhanced » identifie le connecteur. Le micrologiciel du module reste inconnu. La section **Diagnostic** contient huit entités.
 
 | Capteur | Valeur |
 | --- | --- |
-| Connection uptime | Durée de la connexion série actuelle en secondes |
+| PAI Status | État de fonctionnement de PAI |
+| Connection uptime | Début de la connexion série actuelle |
 | Last communication | Heure de la dernière trame valide reçue, hors refus et tampon plein |
 | Reconnections | Nombre de reconnexions série réussies après la première connexion |
 | Failed reads | Lectures périodiques de partition ou de zone sans réponse exploitable après deux tentatives pour délai dépassé ou tampon plein |
+| Recovered reads | Lectures périodiques réussies à la deuxième tentative après un délai dépassé ou un tampon plein |
 | Invalid frames | Trames non vides rejetées par le décodeur |
 | Last poll duration | Durée du dernier cycle de lecture en secondes, nouvelle tentative comprise |
 
-Les trois compteurs repartent de zéro au redémarrage de l’application. Une trame invalide peut être suivie d’une lecture réussie. Dans ce cas, seul le compteur de trames invalides augmente. Un refus explicite du panneau termine la demande sans nouvelle tentative. Les commandes de contrôle ne sont jamais répétées automatiquement.
+Les quatre compteurs repartent de zéro au redémarrage de l’application. Si une trame invalide est suivie d’un délai dépassé puis d’une deuxième lecture réussie, **Invalid frames** et **Recovered reads** augmentent chacun de un. **Failed reads** reste inchangé. Un refus explicite termine la demande sans augmenter ces deux compteurs de lecture. Les commandes de contrôle ne sont jamais répétées automatiquement.
 
 Pour suivre la communication, vérifier que **Last communication** avance. Un état conservé dans MQTT peut dater d’un cycle précédent. En cas de doute, vérifier l’état au clavier physique.
+
+## Niveau de journalisation
+
+Dans **Configuration**, régler `LOGGING_LEVEL_CONSOLE` puis enregistrer et redémarrer l’application. Garder `INFO` pour voir le démarrage et les événements. Choisir `WARNING` pour voir les avertissements et les erreurs ou `ERROR` pour ne garder que les erreurs. Réserver `DEBUG` aux diagnostics ponctuels. Les journaux détaillés peuvent contenir des données privées. Un arrêt demandé est signalé au niveau `INFO`, une perte série imprévue au niveau `ERROR`.
 
 ## Classes des capteurs par zone
 

@@ -1,5 +1,9 @@
 {
   "configuration": {
+    "LOGGING_LEVEL_CONSOLE": {
+      "name": "Niveau de journalisation",
+      "description": "INFO par défaut. DEBUG ajoute des détails pour le dépannage. WARNING conserve les avertissements et les erreurs. ERROR conserve les erreurs. Redémarrer après modification."
+    },
     "PRT3_ZONE_CLASSES": {
       "name": "Classes des capteurs par zone",
       "description": "Ajouter une ligne par groupe de zones. Les zones sans classe conservent la détection de mouvement. Enregistrer puis redémarrer l’application.",
