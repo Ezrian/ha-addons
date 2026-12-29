@@ -15,6 +15,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Check native zone menus and render the notification Blueprint
+        run: |
+          python3 tools/generate_zone_fields.py --check
+          python3 -m venv "$RUNNER_TEMP/blueprint"
+          "$RUNNER_TEMP/blueprint/bin/pip" install pyyaml jinja2
+          "$RUNNER_TEMP/blueprint/bin/python" tests/check_blueprint.py
       - name: Run PAI tests in Linux
         run: docker build --progress=plain --target test pai_enhanced
       - name: Build the runtime image

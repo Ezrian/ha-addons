@@ -1,0 +1,1348 @@
+{
+  "configuration": {
+    "PRT3_ZONE_001_CLASS": {
+      "name": "Zone 001 · Sensor class"
+    },
+    "PRT3_ZONE_001_REVIEW": {
+      "name": "Zone 001 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_002_CLASS": {
+      "name": "Zone 002 · Sensor class"
+    },
+    "PRT3_ZONE_002_REVIEW": {
+      "name": "Zone 002 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_003_CLASS": {
+      "name": "Zone 003 · Sensor class"
+    },
+    "PRT3_ZONE_003_REVIEW": {
+      "name": "Zone 003 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_004_CLASS": {
+      "name": "Zone 004 · Sensor class"
+    },
+    "PRT3_ZONE_004_REVIEW": {
+      "name": "Zone 004 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_005_CLASS": {
+      "name": "Zone 005 · Sensor class"
+    },
+    "PRT3_ZONE_005_REVIEW": {
+      "name": "Zone 005 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_006_CLASS": {
+      "name": "Zone 006 · Sensor class"
+    },
+    "PRT3_ZONE_006_REVIEW": {
+      "name": "Zone 006 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_007_CLASS": {
+      "name": "Zone 007 · Sensor class"
+    },
+    "PRT3_ZONE_007_REVIEW": {
+      "name": "Zone 007 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_008_CLASS": {
+      "name": "Zone 008 · Sensor class"
+    },
+    "PRT3_ZONE_008_REVIEW": {
+      "name": "Zone 008 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_009_CLASS": {
+      "name": "Zone 009 · Sensor class"
+    },
+    "PRT3_ZONE_009_REVIEW": {
+      "name": "Zone 009 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_010_CLASS": {
+      "name": "Zone 010 · Sensor class"
+    },
+    "PRT3_ZONE_010_REVIEW": {
+      "name": "Zone 010 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_011_CLASS": {
+      "name": "Zone 011 · Sensor class"
+    },
+    "PRT3_ZONE_011_REVIEW": {
+      "name": "Zone 011 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_012_CLASS": {
+      "name": "Zone 012 · Sensor class"
+    },
+    "PRT3_ZONE_012_REVIEW": {
+      "name": "Zone 012 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_013_CLASS": {
+      "name": "Zone 013 · Sensor class"
+    },
+    "PRT3_ZONE_013_REVIEW": {
+      "name": "Zone 013 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_014_CLASS": {
+      "name": "Zone 014 · Sensor class"
+    },
+    "PRT3_ZONE_014_REVIEW": {
+      "name": "Zone 014 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_015_CLASS": {
+      "name": "Zone 015 · Sensor class"
+    },
+    "PRT3_ZONE_015_REVIEW": {
+      "name": "Zone 015 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_016_CLASS": {
+      "name": "Zone 016 · Sensor class"
+    },
+    "PRT3_ZONE_016_REVIEW": {
+      "name": "Zone 016 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_017_CLASS": {
+      "name": "Zone 017 · Sensor class"
+    },
+    "PRT3_ZONE_017_REVIEW": {
+      "name": "Zone 017 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_018_CLASS": {
+      "name": "Zone 018 · Sensor class"
+    },
+    "PRT3_ZONE_018_REVIEW": {
+      "name": "Zone 018 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_019_CLASS": {
+      "name": "Zone 019 · Sensor class"
+    },
+    "PRT3_ZONE_019_REVIEW": {
+      "name": "Zone 019 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_020_CLASS": {
+      "name": "Zone 020 · Sensor class"
+    },
+    "PRT3_ZONE_020_REVIEW": {
+      "name": "Zone 020 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_021_CLASS": {
+      "name": "Zone 021 · Sensor class"
+    },
+    "PRT3_ZONE_021_REVIEW": {
+      "name": "Zone 021 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_022_CLASS": {
+      "name": "Zone 022 · Sensor class"
+    },
+    "PRT3_ZONE_022_REVIEW": {
+      "name": "Zone 022 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_023_CLASS": {
+      "name": "Zone 023 · Sensor class"
+    },
+    "PRT3_ZONE_023_REVIEW": {
+      "name": "Zone 023 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_024_CLASS": {
+      "name": "Zone 024 · Sensor class"
+    },
+    "PRT3_ZONE_024_REVIEW": {
+      "name": "Zone 024 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_025_CLASS": {
+      "name": "Zone 025 · Sensor class"
+    },
+    "PRT3_ZONE_025_REVIEW": {
+      "name": "Zone 025 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_026_CLASS": {
+      "name": "Zone 026 · Sensor class"
+    },
+    "PRT3_ZONE_026_REVIEW": {
+      "name": "Zone 026 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_027_CLASS": {
+      "name": "Zone 027 · Sensor class"
+    },
+    "PRT3_ZONE_027_REVIEW": {
+      "name": "Zone 027 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_028_CLASS": {
+      "name": "Zone 028 · Sensor class"
+    },
+    "PRT3_ZONE_028_REVIEW": {
+      "name": "Zone 028 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_029_CLASS": {
+      "name": "Zone 029 · Sensor class"
+    },
+    "PRT3_ZONE_029_REVIEW": {
+      "name": "Zone 029 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_030_CLASS": {
+      "name": "Zone 030 · Sensor class"
+    },
+    "PRT3_ZONE_030_REVIEW": {
+      "name": "Zone 030 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_031_CLASS": {
+      "name": "Zone 031 · Sensor class"
+    },
+    "PRT3_ZONE_031_REVIEW": {
+      "name": "Zone 031 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_032_CLASS": {
+      "name": "Zone 032 · Sensor class"
+    },
+    "PRT3_ZONE_032_REVIEW": {
+      "name": "Zone 032 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_033_CLASS": {
+      "name": "Zone 033 · Sensor class"
+    },
+    "PRT3_ZONE_033_REVIEW": {
+      "name": "Zone 033 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_034_CLASS": {
+      "name": "Zone 034 · Sensor class"
+    },
+    "PRT3_ZONE_034_REVIEW": {
+      "name": "Zone 034 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_035_CLASS": {
+      "name": "Zone 035 · Sensor class"
+    },
+    "PRT3_ZONE_035_REVIEW": {
+      "name": "Zone 035 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_036_CLASS": {
+      "name": "Zone 036 · Sensor class"
+    },
+    "PRT3_ZONE_036_REVIEW": {
+      "name": "Zone 036 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_037_CLASS": {
+      "name": "Zone 037 · Sensor class"
+    },
+    "PRT3_ZONE_037_REVIEW": {
+      "name": "Zone 037 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_038_CLASS": {
+      "name": "Zone 038 · Sensor class"
+    },
+    "PRT3_ZONE_038_REVIEW": {
+      "name": "Zone 038 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_039_CLASS": {
+      "name": "Zone 039 · Sensor class"
+    },
+    "PRT3_ZONE_039_REVIEW": {
+      "name": "Zone 039 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_040_CLASS": {
+      "name": "Zone 040 · Sensor class"
+    },
+    "PRT3_ZONE_040_REVIEW": {
+      "name": "Zone 040 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_041_CLASS": {
+      "name": "Zone 041 · Sensor class"
+    },
+    "PRT3_ZONE_041_REVIEW": {
+      "name": "Zone 041 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_042_CLASS": {
+      "name": "Zone 042 · Sensor class"
+    },
+    "PRT3_ZONE_042_REVIEW": {
+      "name": "Zone 042 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_043_CLASS": {
+      "name": "Zone 043 · Sensor class"
+    },
+    "PRT3_ZONE_043_REVIEW": {
+      "name": "Zone 043 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_044_CLASS": {
+      "name": "Zone 044 · Sensor class"
+    },
+    "PRT3_ZONE_044_REVIEW": {
+      "name": "Zone 044 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_045_CLASS": {
+      "name": "Zone 045 · Sensor class"
+    },
+    "PRT3_ZONE_045_REVIEW": {
+      "name": "Zone 045 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_046_CLASS": {
+      "name": "Zone 046 · Sensor class"
+    },
+    "PRT3_ZONE_046_REVIEW": {
+      "name": "Zone 046 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_047_CLASS": {
+      "name": "Zone 047 · Sensor class"
+    },
+    "PRT3_ZONE_047_REVIEW": {
+      "name": "Zone 047 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_048_CLASS": {
+      "name": "Zone 048 · Sensor class"
+    },
+    "PRT3_ZONE_048_REVIEW": {
+      "name": "Zone 048 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_049_CLASS": {
+      "name": "Zone 049 · Sensor class"
+    },
+    "PRT3_ZONE_049_REVIEW": {
+      "name": "Zone 049 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_050_CLASS": {
+      "name": "Zone 050 · Sensor class"
+    },
+    "PRT3_ZONE_050_REVIEW": {
+      "name": "Zone 050 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_051_CLASS": {
+      "name": "Zone 051 · Sensor class"
+    },
+    "PRT3_ZONE_051_REVIEW": {
+      "name": "Zone 051 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_052_CLASS": {
+      "name": "Zone 052 · Sensor class"
+    },
+    "PRT3_ZONE_052_REVIEW": {
+      "name": "Zone 052 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_053_CLASS": {
+      "name": "Zone 053 · Sensor class"
+    },
+    "PRT3_ZONE_053_REVIEW": {
+      "name": "Zone 053 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_054_CLASS": {
+      "name": "Zone 054 · Sensor class"
+    },
+    "PRT3_ZONE_054_REVIEW": {
+      "name": "Zone 054 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_055_CLASS": {
+      "name": "Zone 055 · Sensor class"
+    },
+    "PRT3_ZONE_055_REVIEW": {
+      "name": "Zone 055 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_056_CLASS": {
+      "name": "Zone 056 · Sensor class"
+    },
+    "PRT3_ZONE_056_REVIEW": {
+      "name": "Zone 056 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_057_CLASS": {
+      "name": "Zone 057 · Sensor class"
+    },
+    "PRT3_ZONE_057_REVIEW": {
+      "name": "Zone 057 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_058_CLASS": {
+      "name": "Zone 058 · Sensor class"
+    },
+    "PRT3_ZONE_058_REVIEW": {
+      "name": "Zone 058 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_059_CLASS": {
+      "name": "Zone 059 · Sensor class"
+    },
+    "PRT3_ZONE_059_REVIEW": {
+      "name": "Zone 059 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_060_CLASS": {
+      "name": "Zone 060 · Sensor class"
+    },
+    "PRT3_ZONE_060_REVIEW": {
+      "name": "Zone 060 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_061_CLASS": {
+      "name": "Zone 061 · Sensor class"
+    },
+    "PRT3_ZONE_061_REVIEW": {
+      "name": "Zone 061 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_062_CLASS": {
+      "name": "Zone 062 · Sensor class"
+    },
+    "PRT3_ZONE_062_REVIEW": {
+      "name": "Zone 062 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_063_CLASS": {
+      "name": "Zone 063 · Sensor class"
+    },
+    "PRT3_ZONE_063_REVIEW": {
+      "name": "Zone 063 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_064_CLASS": {
+      "name": "Zone 064 · Sensor class"
+    },
+    "PRT3_ZONE_064_REVIEW": {
+      "name": "Zone 064 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_065_CLASS": {
+      "name": "Zone 065 · Sensor class"
+    },
+    "PRT3_ZONE_065_REVIEW": {
+      "name": "Zone 065 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_066_CLASS": {
+      "name": "Zone 066 · Sensor class"
+    },
+    "PRT3_ZONE_066_REVIEW": {
+      "name": "Zone 066 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_067_CLASS": {
+      "name": "Zone 067 · Sensor class"
+    },
+    "PRT3_ZONE_067_REVIEW": {
+      "name": "Zone 067 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_068_CLASS": {
+      "name": "Zone 068 · Sensor class"
+    },
+    "PRT3_ZONE_068_REVIEW": {
+      "name": "Zone 068 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_069_CLASS": {
+      "name": "Zone 069 · Sensor class"
+    },
+    "PRT3_ZONE_069_REVIEW": {
+      "name": "Zone 069 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_070_CLASS": {
+      "name": "Zone 070 · Sensor class"
+    },
+    "PRT3_ZONE_070_REVIEW": {
+      "name": "Zone 070 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_071_CLASS": {
+      "name": "Zone 071 · Sensor class"
+    },
+    "PRT3_ZONE_071_REVIEW": {
+      "name": "Zone 071 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_072_CLASS": {
+      "name": "Zone 072 · Sensor class"
+    },
+    "PRT3_ZONE_072_REVIEW": {
+      "name": "Zone 072 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_073_CLASS": {
+      "name": "Zone 073 · Sensor class"
+    },
+    "PRT3_ZONE_073_REVIEW": {
+      "name": "Zone 073 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_074_CLASS": {
+      "name": "Zone 074 · Sensor class"
+    },
+    "PRT3_ZONE_074_REVIEW": {
+      "name": "Zone 074 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_075_CLASS": {
+      "name": "Zone 075 · Sensor class"
+    },
+    "PRT3_ZONE_075_REVIEW": {
+      "name": "Zone 075 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_076_CLASS": {
+      "name": "Zone 076 · Sensor class"
+    },
+    "PRT3_ZONE_076_REVIEW": {
+      "name": "Zone 076 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_077_CLASS": {
+      "name": "Zone 077 · Sensor class"
+    },
+    "PRT3_ZONE_077_REVIEW": {
+      "name": "Zone 077 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_078_CLASS": {
+      "name": "Zone 078 · Sensor class"
+    },
+    "PRT3_ZONE_078_REVIEW": {
+      "name": "Zone 078 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_079_CLASS": {
+      "name": "Zone 079 · Sensor class"
+    },
+    "PRT3_ZONE_079_REVIEW": {
+      "name": "Zone 079 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_080_CLASS": {
+      "name": "Zone 080 · Sensor class"
+    },
+    "PRT3_ZONE_080_REVIEW": {
+      "name": "Zone 080 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_081_CLASS": {
+      "name": "Zone 081 · Sensor class"
+    },
+    "PRT3_ZONE_081_REVIEW": {
+      "name": "Zone 081 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_082_CLASS": {
+      "name": "Zone 082 · Sensor class"
+    },
+    "PRT3_ZONE_082_REVIEW": {
+      "name": "Zone 082 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_083_CLASS": {
+      "name": "Zone 083 · Sensor class"
+    },
+    "PRT3_ZONE_083_REVIEW": {
+      "name": "Zone 083 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_084_CLASS": {
+      "name": "Zone 084 · Sensor class"
+    },
+    "PRT3_ZONE_084_REVIEW": {
+      "name": "Zone 084 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_085_CLASS": {
+      "name": "Zone 085 · Sensor class"
+    },
+    "PRT3_ZONE_085_REVIEW": {
+      "name": "Zone 085 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_086_CLASS": {
+      "name": "Zone 086 · Sensor class"
+    },
+    "PRT3_ZONE_086_REVIEW": {
+      "name": "Zone 086 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_087_CLASS": {
+      "name": "Zone 087 · Sensor class"
+    },
+    "PRT3_ZONE_087_REVIEW": {
+      "name": "Zone 087 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_088_CLASS": {
+      "name": "Zone 088 · Sensor class"
+    },
+    "PRT3_ZONE_088_REVIEW": {
+      "name": "Zone 088 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_089_CLASS": {
+      "name": "Zone 089 · Sensor class"
+    },
+    "PRT3_ZONE_089_REVIEW": {
+      "name": "Zone 089 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_090_CLASS": {
+      "name": "Zone 090 · Sensor class"
+    },
+    "PRT3_ZONE_090_REVIEW": {
+      "name": "Zone 090 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_091_CLASS": {
+      "name": "Zone 091 · Sensor class"
+    },
+    "PRT3_ZONE_091_REVIEW": {
+      "name": "Zone 091 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_092_CLASS": {
+      "name": "Zone 092 · Sensor class"
+    },
+    "PRT3_ZONE_092_REVIEW": {
+      "name": "Zone 092 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_093_CLASS": {
+      "name": "Zone 093 · Sensor class"
+    },
+    "PRT3_ZONE_093_REVIEW": {
+      "name": "Zone 093 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_094_CLASS": {
+      "name": "Zone 094 · Sensor class"
+    },
+    "PRT3_ZONE_094_REVIEW": {
+      "name": "Zone 094 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_095_CLASS": {
+      "name": "Zone 095 · Sensor class"
+    },
+    "PRT3_ZONE_095_REVIEW": {
+      "name": "Zone 095 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_096_CLASS": {
+      "name": "Zone 096 · Sensor class"
+    },
+    "PRT3_ZONE_096_REVIEW": {
+      "name": "Zone 096 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_097_CLASS": {
+      "name": "Zone 097 · Sensor class"
+    },
+    "PRT3_ZONE_097_REVIEW": {
+      "name": "Zone 097 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_098_CLASS": {
+      "name": "Zone 098 · Sensor class"
+    },
+    "PRT3_ZONE_098_REVIEW": {
+      "name": "Zone 098 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_099_CLASS": {
+      "name": "Zone 099 · Sensor class"
+    },
+    "PRT3_ZONE_099_REVIEW": {
+      "name": "Zone 099 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_100_CLASS": {
+      "name": "Zone 100 · Sensor class"
+    },
+    "PRT3_ZONE_100_REVIEW": {
+      "name": "Zone 100 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_101_CLASS": {
+      "name": "Zone 101 · Sensor class"
+    },
+    "PRT3_ZONE_101_REVIEW": {
+      "name": "Zone 101 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_102_CLASS": {
+      "name": "Zone 102 · Sensor class"
+    },
+    "PRT3_ZONE_102_REVIEW": {
+      "name": "Zone 102 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_103_CLASS": {
+      "name": "Zone 103 · Sensor class"
+    },
+    "PRT3_ZONE_103_REVIEW": {
+      "name": "Zone 103 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_104_CLASS": {
+      "name": "Zone 104 · Sensor class"
+    },
+    "PRT3_ZONE_104_REVIEW": {
+      "name": "Zone 104 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_105_CLASS": {
+      "name": "Zone 105 · Sensor class"
+    },
+    "PRT3_ZONE_105_REVIEW": {
+      "name": "Zone 105 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_106_CLASS": {
+      "name": "Zone 106 · Sensor class"
+    },
+    "PRT3_ZONE_106_REVIEW": {
+      "name": "Zone 106 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_107_CLASS": {
+      "name": "Zone 107 · Sensor class"
+    },
+    "PRT3_ZONE_107_REVIEW": {
+      "name": "Zone 107 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_108_CLASS": {
+      "name": "Zone 108 · Sensor class"
+    },
+    "PRT3_ZONE_108_REVIEW": {
+      "name": "Zone 108 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_109_CLASS": {
+      "name": "Zone 109 · Sensor class"
+    },
+    "PRT3_ZONE_109_REVIEW": {
+      "name": "Zone 109 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_110_CLASS": {
+      "name": "Zone 110 · Sensor class"
+    },
+    "PRT3_ZONE_110_REVIEW": {
+      "name": "Zone 110 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_111_CLASS": {
+      "name": "Zone 111 · Sensor class"
+    },
+    "PRT3_ZONE_111_REVIEW": {
+      "name": "Zone 111 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_112_CLASS": {
+      "name": "Zone 112 · Sensor class"
+    },
+    "PRT3_ZONE_112_REVIEW": {
+      "name": "Zone 112 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_113_CLASS": {
+      "name": "Zone 113 · Sensor class"
+    },
+    "PRT3_ZONE_113_REVIEW": {
+      "name": "Zone 113 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_114_CLASS": {
+      "name": "Zone 114 · Sensor class"
+    },
+    "PRT3_ZONE_114_REVIEW": {
+      "name": "Zone 114 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_115_CLASS": {
+      "name": "Zone 115 · Sensor class"
+    },
+    "PRT3_ZONE_115_REVIEW": {
+      "name": "Zone 115 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_116_CLASS": {
+      "name": "Zone 116 · Sensor class"
+    },
+    "PRT3_ZONE_116_REVIEW": {
+      "name": "Zone 116 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_117_CLASS": {
+      "name": "Zone 117 · Sensor class"
+    },
+    "PRT3_ZONE_117_REVIEW": {
+      "name": "Zone 117 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_118_CLASS": {
+      "name": "Zone 118 · Sensor class"
+    },
+    "PRT3_ZONE_118_REVIEW": {
+      "name": "Zone 118 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_119_CLASS": {
+      "name": "Zone 119 · Sensor class"
+    },
+    "PRT3_ZONE_119_REVIEW": {
+      "name": "Zone 119 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_120_CLASS": {
+      "name": "Zone 120 · Sensor class"
+    },
+    "PRT3_ZONE_120_REVIEW": {
+      "name": "Zone 120 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_121_CLASS": {
+      "name": "Zone 121 · Sensor class"
+    },
+    "PRT3_ZONE_121_REVIEW": {
+      "name": "Zone 121 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_122_CLASS": {
+      "name": "Zone 122 · Sensor class"
+    },
+    "PRT3_ZONE_122_REVIEW": {
+      "name": "Zone 122 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_123_CLASS": {
+      "name": "Zone 123 · Sensor class"
+    },
+    "PRT3_ZONE_123_REVIEW": {
+      "name": "Zone 123 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_124_CLASS": {
+      "name": "Zone 124 · Sensor class"
+    },
+    "PRT3_ZONE_124_REVIEW": {
+      "name": "Zone 124 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_125_CLASS": {
+      "name": "Zone 125 · Sensor class"
+    },
+    "PRT3_ZONE_125_REVIEW": {
+      "name": "Zone 125 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_126_CLASS": {
+      "name": "Zone 126 · Sensor class"
+    },
+    "PRT3_ZONE_126_REVIEW": {
+      "name": "Zone 126 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_127_CLASS": {
+      "name": "Zone 127 · Sensor class"
+    },
+    "PRT3_ZONE_127_REVIEW": {
+      "name": "Zone 127 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_128_CLASS": {
+      "name": "Zone 128 · Sensor class"
+    },
+    "PRT3_ZONE_128_REVIEW": {
+      "name": "Zone 128 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_129_CLASS": {
+      "name": "Zone 129 · Sensor class"
+    },
+    "PRT3_ZONE_129_REVIEW": {
+      "name": "Zone 129 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_130_CLASS": {
+      "name": "Zone 130 · Sensor class"
+    },
+    "PRT3_ZONE_130_REVIEW": {
+      "name": "Zone 130 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_131_CLASS": {
+      "name": "Zone 131 · Sensor class"
+    },
+    "PRT3_ZONE_131_REVIEW": {
+      "name": "Zone 131 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_132_CLASS": {
+      "name": "Zone 132 · Sensor class"
+    },
+    "PRT3_ZONE_132_REVIEW": {
+      "name": "Zone 132 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_133_CLASS": {
+      "name": "Zone 133 · Sensor class"
+    },
+    "PRT3_ZONE_133_REVIEW": {
+      "name": "Zone 133 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_134_CLASS": {
+      "name": "Zone 134 · Sensor class"
+    },
+    "PRT3_ZONE_134_REVIEW": {
+      "name": "Zone 134 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_135_CLASS": {
+      "name": "Zone 135 · Sensor class"
+    },
+    "PRT3_ZONE_135_REVIEW": {
+      "name": "Zone 135 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_136_CLASS": {
+      "name": "Zone 136 · Sensor class"
+    },
+    "PRT3_ZONE_136_REVIEW": {
+      "name": "Zone 136 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_137_CLASS": {
+      "name": "Zone 137 · Sensor class"
+    },
+    "PRT3_ZONE_137_REVIEW": {
+      "name": "Zone 137 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_138_CLASS": {
+      "name": "Zone 138 · Sensor class"
+    },
+    "PRT3_ZONE_138_REVIEW": {
+      "name": "Zone 138 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_139_CLASS": {
+      "name": "Zone 139 · Sensor class"
+    },
+    "PRT3_ZONE_139_REVIEW": {
+      "name": "Zone 139 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_140_CLASS": {
+      "name": "Zone 140 · Sensor class"
+    },
+    "PRT3_ZONE_140_REVIEW": {
+      "name": "Zone 140 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_141_CLASS": {
+      "name": "Zone 141 · Sensor class"
+    },
+    "PRT3_ZONE_141_REVIEW": {
+      "name": "Zone 141 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_142_CLASS": {
+      "name": "Zone 142 · Sensor class"
+    },
+    "PRT3_ZONE_142_REVIEW": {
+      "name": "Zone 142 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_143_CLASS": {
+      "name": "Zone 143 · Sensor class"
+    },
+    "PRT3_ZONE_143_REVIEW": {
+      "name": "Zone 143 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_144_CLASS": {
+      "name": "Zone 144 · Sensor class"
+    },
+    "PRT3_ZONE_144_REVIEW": {
+      "name": "Zone 144 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_145_CLASS": {
+      "name": "Zone 145 · Sensor class"
+    },
+    "PRT3_ZONE_145_REVIEW": {
+      "name": "Zone 145 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_146_CLASS": {
+      "name": "Zone 146 · Sensor class"
+    },
+    "PRT3_ZONE_146_REVIEW": {
+      "name": "Zone 146 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_147_CLASS": {
+      "name": "Zone 147 · Sensor class"
+    },
+    "PRT3_ZONE_147_REVIEW": {
+      "name": "Zone 147 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_148_CLASS": {
+      "name": "Zone 148 · Sensor class"
+    },
+    "PRT3_ZONE_148_REVIEW": {
+      "name": "Zone 148 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_149_CLASS": {
+      "name": "Zone 149 · Sensor class"
+    },
+    "PRT3_ZONE_149_REVIEW": {
+      "name": "Zone 149 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_150_CLASS": {
+      "name": "Zone 150 · Sensor class"
+    },
+    "PRT3_ZONE_150_REVIEW": {
+      "name": "Zone 150 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_151_CLASS": {
+      "name": "Zone 151 · Sensor class"
+    },
+    "PRT3_ZONE_151_REVIEW": {
+      "name": "Zone 151 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_152_CLASS": {
+      "name": "Zone 152 · Sensor class"
+    },
+    "PRT3_ZONE_152_REVIEW": {
+      "name": "Zone 152 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_153_CLASS": {
+      "name": "Zone 153 · Sensor class"
+    },
+    "PRT3_ZONE_153_REVIEW": {
+      "name": "Zone 153 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_154_CLASS": {
+      "name": "Zone 154 · Sensor class"
+    },
+    "PRT3_ZONE_154_REVIEW": {
+      "name": "Zone 154 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_155_CLASS": {
+      "name": "Zone 155 · Sensor class"
+    },
+    "PRT3_ZONE_155_REVIEW": {
+      "name": "Zone 155 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_156_CLASS": {
+      "name": "Zone 156 · Sensor class"
+    },
+    "PRT3_ZONE_156_REVIEW": {
+      "name": "Zone 156 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_157_CLASS": {
+      "name": "Zone 157 · Sensor class"
+    },
+    "PRT3_ZONE_157_REVIEW": {
+      "name": "Zone 157 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_158_CLASS": {
+      "name": "Zone 158 · Sensor class"
+    },
+    "PRT3_ZONE_158_REVIEW": {
+      "name": "Zone 158 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_159_CLASS": {
+      "name": "Zone 159 · Sensor class"
+    },
+    "PRT3_ZONE_159_REVIEW": {
+      "name": "Zone 159 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_160_CLASS": {
+      "name": "Zone 160 · Sensor class"
+    },
+    "PRT3_ZONE_160_REVIEW": {
+      "name": "Zone 160 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_161_CLASS": {
+      "name": "Zone 161 · Sensor class"
+    },
+    "PRT3_ZONE_161_REVIEW": {
+      "name": "Zone 161 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_162_CLASS": {
+      "name": "Zone 162 · Sensor class"
+    },
+    "PRT3_ZONE_162_REVIEW": {
+      "name": "Zone 162 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_163_CLASS": {
+      "name": "Zone 163 · Sensor class"
+    },
+    "PRT3_ZONE_163_REVIEW": {
+      "name": "Zone 163 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_164_CLASS": {
+      "name": "Zone 164 · Sensor class"
+    },
+    "PRT3_ZONE_164_REVIEW": {
+      "name": "Zone 164 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_165_CLASS": {
+      "name": "Zone 165 · Sensor class"
+    },
+    "PRT3_ZONE_165_REVIEW": {
+      "name": "Zone 165 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_166_CLASS": {
+      "name": "Zone 166 · Sensor class"
+    },
+    "PRT3_ZONE_166_REVIEW": {
+      "name": "Zone 166 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_167_CLASS": {
+      "name": "Zone 167 · Sensor class"
+    },
+    "PRT3_ZONE_167_REVIEW": {
+      "name": "Zone 167 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_168_CLASS": {
+      "name": "Zone 168 · Sensor class"
+    },
+    "PRT3_ZONE_168_REVIEW": {
+      "name": "Zone 168 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_169_CLASS": {
+      "name": "Zone 169 · Sensor class"
+    },
+    "PRT3_ZONE_169_REVIEW": {
+      "name": "Zone 169 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_170_CLASS": {
+      "name": "Zone 170 · Sensor class"
+    },
+    "PRT3_ZONE_170_REVIEW": {
+      "name": "Zone 170 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_171_CLASS": {
+      "name": "Zone 171 · Sensor class"
+    },
+    "PRT3_ZONE_171_REVIEW": {
+      "name": "Zone 171 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_172_CLASS": {
+      "name": "Zone 172 · Sensor class"
+    },
+    "PRT3_ZONE_172_REVIEW": {
+      "name": "Zone 172 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_173_CLASS": {
+      "name": "Zone 173 · Sensor class"
+    },
+    "PRT3_ZONE_173_REVIEW": {
+      "name": "Zone 173 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_174_CLASS": {
+      "name": "Zone 174 · Sensor class"
+    },
+    "PRT3_ZONE_174_REVIEW": {
+      "name": "Zone 174 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_175_CLASS": {
+      "name": "Zone 175 · Sensor class"
+    },
+    "PRT3_ZONE_175_REVIEW": {
+      "name": "Zone 175 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_176_CLASS": {
+      "name": "Zone 176 · Sensor class"
+    },
+    "PRT3_ZONE_176_REVIEW": {
+      "name": "Zone 176 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_177_CLASS": {
+      "name": "Zone 177 · Sensor class"
+    },
+    "PRT3_ZONE_177_REVIEW": {
+      "name": "Zone 177 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_178_CLASS": {
+      "name": "Zone 178 · Sensor class"
+    },
+    "PRT3_ZONE_178_REVIEW": {
+      "name": "Zone 178 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_179_CLASS": {
+      "name": "Zone 179 · Sensor class"
+    },
+    "PRT3_ZONE_179_REVIEW": {
+      "name": "Zone 179 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_180_CLASS": {
+      "name": "Zone 180 · Sensor class"
+    },
+    "PRT3_ZONE_180_REVIEW": {
+      "name": "Zone 180 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_181_CLASS": {
+      "name": "Zone 181 · Sensor class"
+    },
+    "PRT3_ZONE_181_REVIEW": {
+      "name": "Zone 181 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_182_CLASS": {
+      "name": "Zone 182 · Sensor class"
+    },
+    "PRT3_ZONE_182_REVIEW": {
+      "name": "Zone 182 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_183_CLASS": {
+      "name": "Zone 183 · Sensor class"
+    },
+    "PRT3_ZONE_183_REVIEW": {
+      "name": "Zone 183 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_184_CLASS": {
+      "name": "Zone 184 · Sensor class"
+    },
+    "PRT3_ZONE_184_REVIEW": {
+      "name": "Zone 184 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_185_CLASS": {
+      "name": "Zone 185 · Sensor class"
+    },
+    "PRT3_ZONE_185_REVIEW": {
+      "name": "Zone 185 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_186_CLASS": {
+      "name": "Zone 186 · Sensor class"
+    },
+    "PRT3_ZONE_186_REVIEW": {
+      "name": "Zone 186 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_187_CLASS": {
+      "name": "Zone 187 · Sensor class"
+    },
+    "PRT3_ZONE_187_REVIEW": {
+      "name": "Zone 187 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_188_CLASS": {
+      "name": "Zone 188 · Sensor class"
+    },
+    "PRT3_ZONE_188_REVIEW": {
+      "name": "Zone 188 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_189_CLASS": {
+      "name": "Zone 189 · Sensor class"
+    },
+    "PRT3_ZONE_189_REVIEW": {
+      "name": "Zone 189 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_190_CLASS": {
+      "name": "Zone 190 · Sensor class"
+    },
+    "PRT3_ZONE_190_REVIEW": {
+      "name": "Zone 190 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_191_CLASS": {
+      "name": "Zone 191 · Sensor class"
+    },
+    "PRT3_ZONE_191_REVIEW": {
+      "name": "Zone 191 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    },
+    "PRT3_ZONE_192_CLASS": {
+      "name": "Zone 192 · Sensor class"
+    },
+    "PRT3_ZONE_192_REVIEW": {
+      "name": "Zone 192 · Review",
+      "description": "Panel name changed. Check the zone review diagnostic, select Vérifiée, save and restart PAI Enhanced."
+    }
+  }
+}
