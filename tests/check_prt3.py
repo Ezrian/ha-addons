@@ -5,10 +5,11 @@ import logging
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from paradox.config import Config, PRT3_DEVICE_CLASSES
 from paradox.connections.prt3.connection import PRT3SerialConnection
-from paradox.hardware.prt3.adapter import partition_status_from_area
+from paradox.hardware.prt3.adapter import build_flat_status, partition_status_from_area
 from paradox.hardware.prt3.event import PRT3Event
 from paradox.hardware.prt3.panel import PRT3Panel
 from paradox.hardware.prt3.parser import parse_line
@@ -17,7 +18,35 @@ from paradox.interfaces.mqtt.entities.device import Device
 from paradox.interfaces.mqtt.entities.factory import MQTTAutodiscoveryEntityFactory
 from paradox.data.model import DetectedPanel
 from paradox.interfaces.mqtt.homeassistant import HomeAssistantMQTTInterface
+from paradox.main import RECONNECT_DELAYS
+from paradox.parsers.status import convert_raw_status
 import paradox.paradox as core
+
+
+def check_partition_states():
+    with patch.object(core.ps, "subscribe"), patch.object(core.ps, "sendEvent"), patch.object(
+        core.ps, "sendChange"
+    ):
+        alarm = core.Paradox()
+        partitions = alarm.storage.get_container("partition")
+        partitions[1] = {"id": 1, "key": "home", "label": "Home"}
+        for line, expected in (
+            ("RA001DOOOOOO", "disarmed"),
+            ("G012N002A001", "disarmed"),
+            ("G065N001A001", "arming"),
+            ("G012N000A001", "armed_away"),
+            ("G065N002A001", "pending"),
+            ("RA001AOOOOOO", "pending"),
+            ("RA001DOOOOOO", "disarmed"),
+        ):
+            message = parse_line(line)
+            if line.startswith("RA"):
+                alarm._on_status_update(convert_raw_status(build_flat_status([message], [])))
+            else:
+                alarm.handle_prt3_event_message(message)
+            assert partitions[1]["current_state"] == expected, line
+    assert RECONNECT_DELAYS == (5, 5, 8, 16, 30)
+    print("PRT3 partition states and reconnect delays OK")
 
 
 def check():
@@ -68,6 +97,7 @@ def check():
         groups = [{"zones": "2,4-6", "device_class": "door"}]
         path.write_text(json.dumps(dict(options, PRT3_ZONE_CLASSES=groups)))
         core.cfg.load(str(path))
+        check_partition_states()
         panel = DetectedPanel(None, "PRT3", "N/A", "test")
         factory = MQTTAutodiscoveryEntityFactory("test/availability", Device(panel))
         status = factory.make_pai_status_sensor("test/status").serialize()
