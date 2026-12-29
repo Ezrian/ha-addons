@@ -30,6 +30,10 @@
       "name": "Délai de sortie (secondes)",
       "description": "Saisir la durée du décompte du clavier (120 par défaut). Si le PRT3 ne confirme pas la fin de l’armement, PAI attend ce délai avant de se fier à une lecture du panneau. La valeur 0 autorise la première lecture. Ce réglage ne modifie pas le panneau."
     },
+    "PRT3_COMMAND_TIMEOUT_MS": {
+      "name": "Délai de confirmation des commandes (ms)",
+      "description": "Temps maximal pour recevoir la réponse à une commande d’armement ou de désarmement. Par défaut, 2 000 ms (2 secondes). Sans réponse, PAI indique que la commande reste non confirmée et vérifie l’état du panneau sans renvoyer la commande. Ce réglage est indépendant du délai de sortie."
+    },
     "PRT3_PROMPT_FOR_CODE": {
       "name": "Demander le code dans Home Assistant",
       "description": "À chaque armement et désarmement, le panneau vérifie le code saisi. Le code enregistré est ignoré et l’armement rapide est désactivé dans PAI. Le code passe par MQTT, sans chiffrement par défaut. Enregistrer puis redémarrer l’application."

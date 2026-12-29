@@ -40,9 +40,21 @@ Quand PAI reçoit `G065N001`, Home Assistant affiche « Activation ». Une confi
 
 En YAML, `PRT3_EXIT_DELAY` accepte un nombre entier de 0 à 999 secondes. La valeur `0` permet de se fier à la première lecture. Une valeur trop courte peut faire apparaître « Activée » avant la fin du décompte au clavier.
 
+## Délai de confirmation des commandes
+
+Dans **Configuration → Délai de confirmation des commandes (ms)**, choisir le temps maximal accordé au module PRT3 pour répondre à un armement ou à un désarmement. La valeur par défaut est de **2 000 ms** (2 secondes). En YAML, `PRT3_COMMAND_TIMEOUT_MS` accepte un nombre entier de 1 à 30 000. Enregistrer et redémarrer l’application.
+
+Ce délai s’applique avec ou sans saisie du code dans Home Assistant. PAI cesse d’attendre dès la réponse. Ce réglage ne change ni le décompte du clavier ni le délai de sortie. Une valeur trop élevée peut retarder les lectures suivantes si le module ne répond pas.
+
+| Journal | Signification |
+| --- | --- |
+| `accepted` | Le module a répondu `&OK`. Le délai de sortie peut encore être en cours. |
+| `refused` | La commande a été refusée, par exemple avec `&fail` ou lorsque la mémoire tampon du module est pleine. |
+| `unconfirmed` | La réponse attendue manque. Le panneau peut avoir exécuté la commande. PAI demande une lecture de son état sans renvoyer la commande. |
+
 ## Vérifier la communication du PRT3
 
-Vérifier la ligne `PAI Enhanced 3.8.1-beta.9` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
+Vérifier la ligne `PAI Enhanced 3.8.1-beta.11` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
 
 Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT → PRT3**. La version logicielle « PAI Enhanced » identifie le connecteur. Le micrologiciel du module reste inconnu. La section **Diagnostic** contient huit entités.
 

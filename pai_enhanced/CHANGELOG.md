@@ -1,8 +1,15 @@
-# 3.8.1-beta.9
+# 3.8.1-beta.11
 
 - L’option [Demander le code dans Home Assistant](DOCS.md#saisie-du-code-dans-home-assistant) est désactivée par défaut. Une fois activée, chaque armement ou désarmement nécessite un code. Le panneau Paradox le valide.
 - Vérifier les droits d’accès MQTT et les automatisations avant d’activer l’option. Le code transite par MQTT, sans chiffrement par défaut. Les commandes sans code sont alors refusées, même si un code est enregistré.
 - Les entités existantes conservent leurs identifiants. PAI omet le contenu brut des commandes MQTT dans ses journaux.
+- Le délai de confirmation configuré en bêta 10 est conservé. Si la réponse manque, PAI indique `unconfirmed` et vérifie l’état du panneau sans répéter la commande.
+
+# 3.8.1-beta.10
+
+- Le [délai de confirmation des commandes (ms)](DOCS.md#délai-de-confirmation-des-commandes) est réglable de 1 à 30 000 ms. Par défaut, PAI attend jusqu’à 2 000 ms pour recevoir la réponse à un armement ou à un désarmement. Le délai de sortie reste inchangé.
+- Sans réponse, le journal indique désormais `unconfirmed`. PAI vérifie l’état du panneau sans renvoyer la commande. Un refus explicite conserve la mention `refused`.
+- Les configurations existantes utilisent automatiquement la nouvelle valeur par défaut. Les identifiants MQTT restent inchangés.
 
 # 3.8.1-beta.8
 
