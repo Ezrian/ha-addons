@@ -1,7 +1,7 @@
 {
   "name": "Paradox Alarm Interface Enhanced",
   "slug": "pai_enhanced",
-  "version": "3.8.1-beta.5",
+  "version": "3.8.1-beta.6",
   "description": "Pont MQTT pour le module Paradox PRT3 en mode ASCII.",
   "url": "https://github.com/Ezrian/ha-addons/tree/beta/pai_enhanced",
   "arch": ["amd64", "aarch64"],
@@ -12,6 +12,7 @@
   "services": ["mqtt:need"],
   "options": {
     "CONNECTION_TYPE": "PRT3",
+    "LOGGING_LEVEL_CONSOLE": "INFO",
     "PRT3_SERIAL_PORT": "/dev/ttyUSB0",
     "PRT3_SERIAL_BAUD": 57600,
     "PRT3_MAX_AREAS": 1,
@@ -31,6 +32,7 @@
   },
   "schema": {
     "CONNECTION_TYPE": "list(PRT3)",
+    "LOGGING_LEVEL_CONSOLE": "list(DEBUG|INFO|WARNING|ERROR)",
     "PRT3_SERIAL_PORT": "str",
     "PRT3_SERIAL_BAUD": "int(9600,57600)",
     "PRT3_MAX_AREAS": "int(1,8)",

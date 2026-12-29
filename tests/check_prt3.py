@@ -1,6 +1,7 @@
 """Check the installed PAI package with simulated Supervisor options."""
 
 import json
+import logging
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -29,6 +30,8 @@ def check():
     assert app["schema"]["PRT3_SERIAL_BAUD"] == "int(9600,57600)"
     assert options["PRT3_SERIAL_BAUD"] == 57600
     assert options["CONNECTION_TYPE"] == "PRT3"
+    assert options["LOGGING_LEVEL_CONSOLE"] == "INFO"
+    assert app["schema"]["LOGGING_LEVEL_CONSOLE"] == "list(DEBUG|INFO|WARNING|ERROR)"
     assert options["PRT3_ZONE_CLASSES"] == []
     assert app["schema"]["PRT3_ZONE_CLASSES"] == [
         {"zones": "str", "device_class": "list(" + "|".join(PRT3_DEVICE_CLASSES) + ")"}
@@ -42,6 +45,17 @@ def check():
     assert PRT3Event.from_prt3(parse_line("G014N001A001")).change["arm_stay"] is False
     with TemporaryDirectory() as folder:
         path = Path(folder) / "options.json"
+        previous = options.copy()
+        del previous["LOGGING_LEVEL_CONSOLE"]
+        path.write_text(json.dumps(previous))
+        old_config = Config()
+        old_config.load(str(path))
+        assert old_config.LOGGING_LEVEL_CONSOLE == logging.INFO
+        for level in ("DEBUG", "INFO", "WARNING", "ERROR"):
+            path.write_text(json.dumps(dict(options, LOGGING_LEVEL_CONSOLE=level)))
+            core.cfg.load(str(path))
+            assert core.cfg.LOGGING_LEVEL_CONSOLE == logging.getLevelName(level)
+        print("PRT3 previous options and console levels OK")
         for baud in (57600, 9600, 19200):
             path.write_text(json.dumps(dict(options, PRT3_SERIAL_BAUD=baud)))
             core.cfg.load(str(path))
@@ -56,6 +70,11 @@ def check():
         core.cfg.load(str(path))
         panel = DetectedPanel(None, "PRT3", "N/A", "test")
         factory = MQTTAutodiscoveryEntityFactory("test/availability", Device(panel))
+        status = factory.make_pai_status_sensor("test/status").serialize()
+        assert status["entity_category"] == "diagnostic"
+        assert status["device"].serialize()["sw_version"] == f"PAI Enhanced {app['version']}"
+        assert status["unique_id"] == "paradox_test_pai_status"
+        assert "availability_topic" not in status
         for number, expected in ((2, "door"), (3, "motion"), (6, "door")):
             zone = {"id": number, "key": f"zone_{number}", "label": f"Zone {number}"}
             contact = factory.make_zone_status_binary_sensor(zone, "open").serialize()
@@ -75,18 +94,25 @@ def check():
         assert list(driver._zone_ids()) == [1, 2, 3, 6]
         assert driver.parse_message(b"RR002COOOO") is None
         assert driver.parse_message(b"RZ002COOOO").zone == 2
+        driver.diagnostics.connected()
         stats = driver.diagnostics.snapshot()
         assert stats["invalid_frames"] == 1
+        assert stats["connected_since"].endswith("+00:00")
+        assert stats["uptime"] >= 0
+        assert stats["recovered_reads"] == 0
         sensors = [sensor.serialize() for sensor in factory.make_prt3_diagnostics()]
-        assert len(sensors) == len(stats) == 6
+        assert len(sensors) == 7
         assert {s["value_template"] for s in sensors} == {
-            "{{ value_json." + key + " }}" for key in stats
+            "{{ value_json." + key + " | default(none) }}" for key in stats if key != "uptime"
         }
+        uptime = next(s for s in sensors if s["unique_id"] == "paradox_test_diagnostic_prt3_uptime")
+        assert uptime["device_class"] == "timestamp"
+        assert "unit_of_measurement" not in uptime
         for sensor in sensors:
             assert sensor["entity_category"] == "diagnostic"
             assert sensor["state_topic"] == f"{options['MQTT_BASE_TOPIC']}/diagnostics/prt3"
             assert "command_topic" not in sensor
-        print(f"PRT3 Enhanced {app['version']} filtering and six diagnostics OK")
+        print(f"PRT3 Enhanced {app['version']} filtering and eight diagnostics OK")
         path.write_text(json.dumps(dict(options, PRT3_SERIAL_BAUD=38400)))
         try:
             Config().load(str(path))
