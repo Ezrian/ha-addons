@@ -61,6 +61,43 @@ def check_partition_states():
     print("PRT3 partition states and reconnect delays OK")
 
 
+def check_code_entry(path, options, factory):
+    partition = {"id": 1, "key": "home", "label": "Home"}
+
+    def discovery():
+        return factory.make_alarm_control_panel_config(partition).serialize()
+
+    previous = dict(options, PRT3_COMMAND_TIMEOUT_MS=1750, PRT3_USER_CODE="091762")
+    del previous["PRT3_PROMPT_FOR_CODE"]
+    path.write_text(json.dumps(previous))
+    core.cfg.load(str(path))
+    assert core.cfg.PRT3_PROMPT_FOR_CODE is False
+    assert core.cfg.PRT3_COMMAND_TIMEOUT_MS == 1750
+    assert core.cfg.PRT3_USER_CODE == "091762"
+    original = discovery()
+    assert "code" not in original and "command_template" not in original
+    assert not original["code_arm_required"] and not original["code_disarm_required"]
+
+    path.write_text(json.dumps(dict(previous, PRT3_PROMPT_FOR_CODE=True)))
+    core.cfg.load(str(path))
+    assert core.cfg.PRT3_COMMAND_TIMEOUT_MS == 1750
+    keypad = discovery()
+    assert keypad["code"] == "REMOTE_CODE"
+    assert keypad["code_arm_required"] and keypad["code_disarm_required"]
+    assert keypad["retain"] is False
+    assert "action" in keypad["command_template"] and "code" in keypad["command_template"]
+    assert "091762" not in str(keypad)
+    for field in ("unique_id", "state_topic", "command_topic"):
+        assert keypad[field] == original[field]
+
+    path.write_text(json.dumps(dict(previous, PRT3_PROMPT_FOR_CODE=False)))
+    core.cfg.load(str(path))
+    assert core.cfg.PRT3_COMMAND_TIMEOUT_MS == 1750
+    assert core.cfg.PRT3_USER_CODE == "091762"
+    assert discovery() == original
+    print("PRT3 previous options, code entry and return to saved-code mode OK")
+
+
 def check():
     root = Path(__file__).resolve().parents[1] / "pai_enhanced"
     app = json.loads((root / "config.json").read_text(encoding="utf-8"))
@@ -71,10 +108,13 @@ def check():
     assert app["schema"]["PRT3_SERIAL_BAUD"] == "int(9600,57600)"
     assert options["PRT3_SERIAL_BAUD"] == 57600
     assert options["PRT3_EXIT_DELAY"] == 120
+    assert options["PRT3_PROMPT_FOR_CODE"] is False
+    assert app["schema"]["PRT3_PROMPT_FOR_CODE"] == "bool"
     assert app["schema"]["PRT3_EXIT_DELAY"] == "int(0,999)"
     assert options["PRT3_COMMAND_TIMEOUT_MS"] == 2000
     assert app["schema"]["PRT3_COMMAND_TIMEOUT_MS"] == "int(1,30000)"
     french = json.loads((root / "translations/fr.json").read_text(encoding="utf-8"))
+    assert french["configuration"]["PRT3_PROMPT_FOR_CODE"]["name"] == "Demander le code dans Home Assistant"
     assert french["configuration"]["PRT3_EXIT_DELAY"]["name"] == "Délai de sortie (secondes)"
     assert french["configuration"]["PRT3_COMMAND_TIMEOUT_MS"]["name"].endswith("(ms)")
     assert options["CONNECTION_TYPE"] == "PRT3"
@@ -95,6 +135,7 @@ def check():
     with TemporaryDirectory() as folder:
         path = Path(folder) / "options.json"
         previous = options.copy()
+        del previous["PRT3_PROMPT_FOR_CODE"]
         del previous["PRT3_COMMAND_TIMEOUT_MS"]
         del previous["PRT3_EXIT_DELAY"]
         path.write_text(json.dumps(previous))
@@ -102,6 +143,7 @@ def check():
         beta7.load(str(path))
         assert beta7.PRT3_EXIT_DELAY == 120
         assert beta7.PRT3_COMMAND_TIMEOUT_MS == 2000
+        assert beta7.PRT3_PROMPT_FOR_CODE is False
         del previous["LOGGING_LEVEL_CONSOLE"]
         path.write_text(json.dumps(previous))
         old_config = Config()
@@ -152,6 +194,7 @@ def check():
                 assert payload["state_topic"] == f"{options['MQTT_BASE_TOPIC']}/states/zones/zone_{number}/{prop}"
                 assert (payload["payload_on"], payload["payload_off"]) == ("True", "False")
         print("PRT3 native naming, MQTT identity, zone classes and padded probe OK")
+        check_code_entry(path, options, factory)
         path.write_text(json.dumps(dict(options, PRT3_MAX_ZONES=6, LIMITS={"zone": "1-3,6"})))
         core.cfg.load(str(path))
         driver = PRT3Panel(core.Paradox())
