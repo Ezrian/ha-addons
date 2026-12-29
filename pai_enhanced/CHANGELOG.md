@@ -1,3 +1,9 @@
+# 3.8.1-beta.9
+
+- L’option [Demander le code dans Home Assistant](DOCS.md#saisie-du-code-dans-home-assistant) est désactivée par défaut. Une fois activée, chaque armement ou désarmement nécessite un code. Le panneau Paradox le valide.
+- Vérifier les droits d’accès MQTT et les automatisations avant d’activer l’option. Le code transite par MQTT, sans chiffrement par défaut. Les commandes sans code sont alors refusées, même si un code est enregistré.
+- Les entités existantes conservent leurs identifiants. PAI omet le contenu brut des commandes MQTT dans ses journaux.
+
 # 3.8.1-beta.8
 
 - Le mode présence peut être annoncé dès le début de l’armement. Home Assistant conserve « Activation » pendant le délai de sortie, y compris lors des lectures périodiques du panneau.

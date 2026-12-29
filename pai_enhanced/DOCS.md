@@ -11,6 +11,25 @@ Version expérimentale réservée aux essais du PRT3 ASCII. La validation sur ma
 5. Renseigner les identifiants du courtier MQTT dans les options. Réserver le préfixe MQTT à cette instance. Restreindre l’accès aux commandes aux clients autorisés.
 6. Démarrer manuellement et vérifier le débit indiqué dans le journal. Comparer les états reçus aux indications du clavier avant d’activer des automatisations.
 
+## Saisie du code dans Home Assistant
+
+L’option **Demander le code dans Home Assistant** est désactivée par défaut. Elle s’applique à toutes les partitions. Les entités existantes conservent leurs identifiants et leurs sujets MQTT.
+
+| Option | Armement | Désarmement |
+| --- | --- | --- |
+| Désactivée avec code enregistré | Code enregistré | Code enregistré |
+| Désactivée sans code enregistré | Armement rapide si le panneau l’autorise | Refusé |
+| Activée | Code saisi à chaque demande | Code saisi à chaque demande |
+
+**Avant d’activer la saisie**, vérifier qui peut lire et publier sur les sujets de commande. Le [clavier numérique de Home Assistant](https://www.home-assistant.io/integrations/alarm_control_panel.mqtt/#configurations-with-remote-code-validation) envoie le code dans le message MQTT. La connexion par défaut de l’application au courtier sur le port 1883 est en clair. Réserver ce mode à un environnement de confiance. Les abonnements MQTT, les traces d’automatisation et les journaux de débogage MQTT de Home Assistant peuvent exposer le code.
+
+1. Vérifier les automatisations. Une commande sans code sera refusée, même si un code est enregistré. Les automatisations doivent fournir le code sous forme de texte pour préserver les zéros initiaux.
+2. Dans **Configuration**, activer **Demander le code dans Home Assistant** (`PRT3_PROMPT_FOR_CODE: true` en YAML). Garder la découverte MQTT activée. Vider **Code utilisateur du panneau** pour retirer l’ancien code des options. L’activation seule l’ignore et le laisse enregistré.
+3. Enregistrer et redémarrer l’application. Ouvrir l’entité d’alarme habituelle dans Home Assistant et vérifier que le clavier numérique apparaît. Garder le clavier physique accessible.
+4. Lors d’une utilisation normale, saisir le code du panneau, zéros initiaux compris. PAI transmet une seule fois les 1 à 6 chiffres saisis. Vérifier l’état au clavier physique. En cas de refus ou d’absence de réponse, PAI ne répète pas la commande et ne tente aucun autre code.
+
+Pour revenir au fonctionnement précédent, désactiver l’option, rétablir le code enregistré si nécessaire, puis enregistrer et redémarrer l’application.
+
 ## Délai de sortie
 
 Dans **Configuration → Délai de sortie (secondes)**, saisir la durée du décompte du clavier. Pour deux minutes, garder **120**. Enregistrer et redémarrer l’application. Cette valeur s’applique à toutes les partitions. Chaque partition suit son propre décompte. Le réglage ne modifie pas la programmation du panneau.
@@ -23,7 +42,7 @@ En YAML, `PRT3_EXIT_DELAY` accepte un nombre entier de 0 à 999 secondes. La val
 
 ## Vérifier la communication du PRT3
 
-Vérifier la ligne `PAI Enhanced 3.8.1-beta.8` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
+Vérifier la ligne `PAI Enhanced 3.8.1-beta.9` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
 
 Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT → PRT3**. La version logicielle « PAI Enhanced » identifie le connecteur. Le micrologiciel du module reste inconnu. La section **Diagnostic** contient huit entités.
 
@@ -100,6 +119,6 @@ Lors des essais, comparer le clavier et l’historique Home Assistant pendant le
 
 ## Commandes et confidentialité
 
-Un code saisi dans `PRT3_USER_CODE` est conservé dans les options de l’application. En YAML, le placer entre guillemets pour préserver les zéros initiaux. La saisie à chaque commande reste à développer. Avec un code vide, PAI refuse le désarmement mais peut demander un armement rapide si le panneau le permet.
+Un code saisi dans `PRT3_USER_CODE` est conservé dans les options de l’application. En YAML, le placer entre guillemets pour préserver les zéros initiaux. Un code saisi sur le clavier numérique de Home Assistant sert à une seule commande. PAI ne le recopie ni dans les options, ni dans la découverte MQTT, ni dans les messages de résultat.
 
 Ne pas publier les options, les sauvegardes ou les journaux contenant des données personnelles. Pour revenir au pont précédent, arrêter cette application avant de lui retirer le port série.

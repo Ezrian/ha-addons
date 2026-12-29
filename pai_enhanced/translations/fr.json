@@ -30,9 +30,13 @@
       "name": "Délai de sortie (secondes)",
       "description": "Saisir la durée du décompte du clavier (120 par défaut). Si le PRT3 ne confirme pas la fin de l’armement, PAI attend ce délai avant de se fier à une lecture du panneau. La valeur 0 autorise la première lecture. Ce réglage ne modifie pas le panneau."
     },
+    "PRT3_PROMPT_FOR_CODE": {
+      "name": "Demander le code dans Home Assistant",
+      "description": "À chaque armement et désarmement, le panneau vérifie le code saisi. Le code enregistré est ignoré et l’armement rapide est désactivé dans PAI. Le code passe par MQTT, sans chiffrement par défaut. Enregistrer puis redémarrer l’application."
+    },
     "PRT3_USER_CODE": {
       "name": "Code utilisateur du panneau",
-      "description": "Facultatif. Le désarmement nécessite un code enregistré. Sans code, l’armement rapide peut rester disponible."
+      "description": "Si la saisie dans Home Assistant est désactivée, ce code permet d’armer et de désarmer. Sans code enregistré, seul l’armement rapide est possible si le panneau l’autorise. Vider ce champ pour ne plus conserver de code dans les options."
     },
     "PRT3_MAX_ZONES": {
       "name": "Dernier numéro de zone à interroger",
