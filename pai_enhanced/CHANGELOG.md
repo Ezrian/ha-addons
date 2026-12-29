@@ -1,3 +1,9 @@
+# 3.8.1-beta.10
+
+- Le [délai de confirmation des commandes (ms)](DOCS.md#délai-de-confirmation-des-commandes) est réglable de 1 à 30 000 ms. Par défaut, PAI attend jusqu’à 2 000 ms pour recevoir la réponse à un armement ou à un désarmement. Le délai de sortie reste inchangé.
+- Sans réponse, le journal indique désormais `unconfirmed`. PAI vérifie l’état du panneau sans renvoyer la commande. Un refus explicite conserve la mention `refused`.
+- Les configurations existantes utilisent automatiquement la nouvelle valeur par défaut. Les identifiants MQTT restent inchangés.
+
 # 3.8.1-beta.8
 
 - Le mode présence peut être annoncé dès le début de l’armement. Home Assistant conserve « Activation » pendant le délai de sortie, y compris lors des lectures périodiques du panneau.
