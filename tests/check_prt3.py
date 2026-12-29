@@ -5,11 +5,14 @@ import logging
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest import TestCase
 from unittest.mock import patch
 
 from paradox.config import Config, PRT3_DEVICE_CLASSES
 from paradox.connections.prt3.connection import PRT3SerialConnection
-from paradox.hardware.prt3.adapter import build_flat_status, partition_status_from_area
+from paradox.hardware.prt3.adapter import (
+    build_flat_status, labels_dict_from_replies, partition_status_from_area,
+)
 from paradox.hardware.prt3.event import PRT3Event
 from paradox.hardware.prt3.panel import PRT3Panel
 from paradox.hardware.prt3.parser import parse_line
@@ -61,6 +64,30 @@ def check_partition_states():
     print("PRT3 partition states and reconnect delays OK")
 
 
+def check_user_logs():
+    with patch.object(core.ps, "subscribe"), patch.object(
+        core.ps, "sendEvent"
+    ) as events, patch.object(core.ps, "sendChange"):
+        alarm = core.Paradox()
+        alarm._on_labels_load(labels_dict_from_replies([
+            parse_line("AL001" + "Home".ljust(16)),
+            parse_line("UL001" + "Camille".ljust(16)),
+            parse_line("UL002" + "Sam".ljust(16)),
+        ]))
+        with TestCase().assertLogs(core.logger, level="INFO") as logs:
+            for frame in ("G005N001A000", "G010N002A001", "G014N003A001"):
+                alarm.handle_prt3_event_message(parse_line(frame))
+        messages = [record.getMessage() for record in logs.records]
+        assert "PRT3 system event: G005N001A000 - code entered, user: Camille (#001)" in messages
+        assert "PRT3 system event: G010N002A001 - partition 1 armed, user: Sam (#002)" in messages
+        assert "PRT3 system event: G014N003A001 - partition 1 disarmed, user: #003" in messages
+        assert events.call_count == 3
+        for event in events.call_args_list:
+            raw = str(event.args[0].props)
+            assert "Camille" not in raw and "Sam" not in raw
+    print("PRT3 panel user names, independent events and unnamed slots OK")
+
+
 def check_code_entry(path, options, factory):
     partition = {"id": 1, "key": "home", "label": "Home"}
 
@@ -109,11 +136,14 @@ def check():
     assert options["PRT3_SERIAL_BAUD"] == 57600
     assert options["PRT3_EXIT_DELAY"] == 120
     assert options["PRT3_PROMPT_FOR_CODE"] is False
+    assert options["PRT3_MAX_USERS"] == 0
+    assert app["schema"]["PRT3_MAX_USERS"] == "int(0,999)"
     assert app["schema"]["PRT3_PROMPT_FOR_CODE"] == "bool"
     assert app["schema"]["PRT3_EXIT_DELAY"] == "int(0,999)"
     assert options["PRT3_COMMAND_TIMEOUT_MS"] == 2000
     assert app["schema"]["PRT3_COMMAND_TIMEOUT_MS"] == "int(1,30000)"
     french = json.loads((root / "translations/fr.json").read_text(encoding="utf-8"))
+    assert french["configuration"]["PRT3_MAX_USERS"]["name"] == "Dernier numéro d’utilisateur à lire"
     assert french["configuration"]["PRT3_PROMPT_FOR_CODE"]["name"] == "Demander le code dans Home Assistant"
     assert french["configuration"]["PRT3_EXIT_DELAY"]["name"] == "Délai de sortie (secondes)"
     assert french["configuration"]["PRT3_COMMAND_TIMEOUT_MS"]["name"].endswith("(ms)")
@@ -171,6 +201,7 @@ def check():
         assert core.cfg.PRT3_EXIT_DELAY == 45
         assert core.cfg.PRT3_COMMAND_TIMEOUT_MS == 1750
         check_partition_states()
+        check_user_logs()
         panel = DetectedPanel(None, "PRT3", "N/A", "test")
         factory = MQTTAutodiscoveryEntityFactory("test/availability", Device(panel))
         status = factory.make_pai_status_sensor("test/status").serialize()

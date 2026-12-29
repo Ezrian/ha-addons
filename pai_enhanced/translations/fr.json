@@ -38,6 +38,10 @@
       "name": "Demander le code dans Home Assistant",
       "description": "À chaque armement et désarmement, le panneau vérifie le code saisi. Le code enregistré est ignoré et l’armement rapide est désactivé dans PAI. Le code passe par MQTT, sans chiffrement par défaut. Enregistrer puis redémarrer l’application."
     },
+    "PRT3_MAX_USERS": {
+      "name": "Dernier numéro d’utilisateur à lire",
+      "description": "PAI lit les noms du panneau jusqu’à ce numéro et les affiche dans le journal. La valeur 0 désactive la lecture des noms. Enregistrer et redémarrer après modification."
+    },
     "PRT3_USER_CODE": {
       "name": "Code utilisateur du panneau",
       "description": "Si la saisie dans Home Assistant est désactivée, ce code permet d’armer et de désarmer. Sans code enregistré, seul l’armement rapide est possible si le panneau l’autorise. Vider ce champ pour ne plus conserver de code dans les options."
