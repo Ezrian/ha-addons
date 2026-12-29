@@ -1,3 +1,10 @@
+# 3.8.1-beta.7
+
+- Pendant le délai d’entrée, Home Assistant affiche « En attente » (`pending`). Une lecture confirmant le désarmement suffit à quitter cet état si le message du clavier manque. Une alarme active reste prioritaire.
+- L’avertissement de retard d’armement (`G012N002`) ne fait plus passer la partition à « Activée (absence) » avant le début du délai de sortie.
+- Après un échec de connexion, PAI attend 5, 5, 8, 16 puis 30 secondes entre les tentatives. Une demande d’arrêt interrompt cette attente.
+- Les options et identifiants MQTT sont inchangés. Vérifier les automatisations qui supposent que la partition reste armée dans Home Assistant pendant le délai d’entrée.
+
 # 3.8.1-beta.6
 
 - **Avant la mise à jour**, vérifier les automatisations et les cartes qui utilisent `Connection uptime`. Son identifiant reste le même. Sa valeur dans Home Assistant devient la date et l’heure de début de connexion. Le champ MQTT brut `uptime` reste en secondes. Voir le [guide de migration](DOCS.md).
