@@ -130,7 +130,10 @@ def check():
     app = json.loads((root / "config.json").read_text(encoding="utf-8"))
     options = app["options"]
     assert os.environ["PAI_ENHANCED_VERSION"] == app["version"]
-    assert options.keys() == app["schema"].keys()
+    assert "PRT3_ZONE_CLASSES" not in options
+    numbered = {f"PRT3_ZONE_{n:03d}_{field}" for n in range(1, 193) for field in ("CLASS", "REVIEW")}
+    assert options.keys().isdisjoint(numbered)
+    assert options.keys() | numbered == app["schema"].keys()
     assert options.keys() <= Config.DEFAULTS.keys()
     assert app["schema"]["PRT3_SERIAL_BAUD"] == "int(9600,57600)"
     assert options["PRT3_SERIAL_BAUD"] == 57600
@@ -150,10 +153,14 @@ def check():
     assert options["CONNECTION_TYPE"] == "PRT3"
     assert options["LOGGING_LEVEL_CONSOLE"] == "INFO"
     assert app["schema"]["LOGGING_LEVEL_CONSOLE"] == "list(DEBUG|INFO|WARNING|ERROR)"
-    assert options["PRT3_ZONE_CLASSES"] == []
-    assert app["schema"]["PRT3_ZONE_CLASSES"] == [
-        {"zones": "str", "device_class": "list(" + "|".join(PRT3_DEVICE_CLASSES) + ")"}
-    ]
+    english = json.loads((root / "translations/en.json").read_text(encoding="utf-8"))
+    for number in range(1, 193):
+        prefix = f"PRT3_ZONE_{number:03d}_"
+        assert app["schema"][prefix + "CLASS"] == "list(" + "|".join(PRT3_DEVICE_CLASSES) + ")?"
+        assert app["schema"][prefix + "REVIEW"] == "list(À vérifier|Vérifiée)?"
+        for translation in (english, french):
+            for field in ("CLASS", "REVIEW"):
+                assert translation["configuration"][prefix + field]["name"].startswith(f"Zone {number:03d} · ")
     assert not any(options[k] for k in ("PRT3_USER_CODE", "MQTT_USERNAME", "MQTT_PASSWORD"))
     assert BasicMQTTInterface and HomeAssistantMQTTInterface
     # Verify the installed wheel includes the state fixes alongside 57600 baud.
@@ -210,7 +217,8 @@ def check():
         assert status["unique_id"] == "paradox_test_pai_status"
         assert "availability_topic" not in status
         for number, expected in ((2, "door"), (3, "motion"), (6, "door"), (17, "motion")):
-            zone = {"id": number, "key": f"zone_{number}", "label": f"Zone {number}"}
+            reply = parse_line(f"ZL{number:03d}{'Zone ' + str(number):<16}")
+            zone = labels_dict_from_replies([reply])["zone"][number]
             contact = factory.make_zone_status_binary_sensor(zone, "open").serialize()
             tamper = factory.make_zone_status_binary_sensor(zone, "tamper").serialize()
             assert contact["device_class"] == expected
@@ -220,9 +228,9 @@ def check():
                 assert payload["device"]["name"] == f"Zone {number}"
                 assert payload["device"]["model"] == "Zone"
                 assert payload["device"]["model_id"] == f"{number:03d}"
-                assert payload["device"]["identifiers"] == [f"Paradox_test_zone_zone_{number}"]
-                assert payload["unique_id"] == f"paradox_test_zone_zone_{number}_{prop}"
-                assert payload["state_topic"] == f"{options['MQTT_BASE_TOPIC']}/states/zones/zone_{number}/{prop}"
+                assert payload["device"]["identifiers"] == [f"Paradox_test_prt3_zone_{number:03d}"]
+                assert payload["unique_id"] == f"paradox_test_prt3_zone_{number:03d}_{prop}"
+                assert payload["state_topic"] == f"{options['MQTT_BASE_TOPIC']}/states/prt3/zones/{number:03d}/{prop}"
                 assert (payload["payload_on"], payload["payload_off"]) == ("True", "False")
         print("PRT3 native naming, MQTT identity, zone classes and padded probe OK")
         check_code_entry(path, options, factory)
@@ -250,7 +258,12 @@ def check():
             assert sensor["entity_category"] == "diagnostic"
             assert sensor["state_topic"] == f"{options['MQTT_BASE_TOPIC']}/diagnostics/prt3"
             assert "command_topic" not in sensor
-        print(f"PRT3 Enhanced {app['version']} filtering and eight diagnostics OK")
+        review = factory.make_prt3_zone_reviews().serialize()
+        assert review["entity_category"] == "diagnostic"
+        assert review["device_class"] == "problem"
+        assert review["json_attributes_topic"] == review["state_topic"]
+        assert review["state_topic"] == f"{options['MQTT_BASE_TOPIC']}/diagnostics/prt3/zone_reviews"
+        print(f"PRT3 Enhanced {app['version']} filtering and nine diagnostics OK")
         path.write_text(json.dumps(dict(options, PRT3_SERIAL_BAUD=38400)))
         try:
             Config().load(str(path))

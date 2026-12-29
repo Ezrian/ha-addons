@@ -1,3 +1,10 @@
+# 3.8.1-beta.13
+
+- **Migration MQTT des zones requise.** Avant de démarrer, suivre la [procédure de migration](DOCS.md#migration-mqtt-des-zones). Les identifiants des appareils, les entités et les sujets des zones PRT3 passent à une numérotation fixe. Vérifier les automatisations, pièces, noms personnalisés et tableaux de bord. La continuité de l’historique à cette mise à jour dépend de Home Assistant.
+- Chaque zone connue et sélectionnée a son [menu de classe](DOCS.md#classes-des-capteurs-par-zone). Le premier démarrage reprend les anciens groupes enregistrés. L’autoprotection conserve sa classe.
+- Un changement de nom du panneau ouvre une [vérification individuelle](DOCS.md#vérifier-un-changement-de-nom). Enregistrer et redémarrer PAI Enhanced pour appliquer les modifications. Les zones exclues conservent leurs réglages et leurs vérifications suspendues.
+- Le diagnostic MQTT **Zones à vérifier** s’accompagne d’un Blueprint facultatif de notification persistante.
+
 # 3.8.1-beta.12
 
 - Le [journal PAI](DOCS.md#utilisateurs-dans-le-journal) affiche le nom et le numéro de l’utilisateur indiqué par le panneau. La saisie du code et la confirmation d’armement ou de désarmement sont des événements distincts.

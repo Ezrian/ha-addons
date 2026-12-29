@@ -1,0 +1,65 @@
+blueprint:
+  name: PAI Enhanced · Zones à vérifier
+  description: >-
+    Regroupe les changements de nom du panneau dans une notification persistante.
+    Confirmez chaque zone dans la configuration de PAI Enhanced, puis redémarrez
+    l’application. Les vérifications suspendues restent dans le diagnostic MQTT.
+  domain: automation
+  input:
+    diagnostic:
+      name: Zones à vérifier
+      description: Sélectionnez le capteur de diagnostic « Zones à vérifier » du PRT3.
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+              integration: mqtt
+              device_class: problem
+
+mode: restart
+variables:
+  sensor: !input diagnostic
+  reminder_id: "pai_enhanced_{{ sensor | replace('.', '_') }}"
+
+triggers:
+  # Omitting from/to includes changes to attributes while the sensor stays on.
+  - trigger: state
+    entity_id: !input diagnostic
+  - trigger: homeassistant
+    event: start
+  - trigger: event
+    event_type: automation_reloaded
+
+actions:
+  - choose:
+      - conditions: "{{ is_state(sensor, 'on') and (state_attr(sensor, 'active') or []) | count > 0 }}"
+        sequence:
+          - action: persistent_notification.create
+            data:
+              notification_id: "{{ reminder_id }}"
+              title: >-
+                {% set zones = state_attr(sensor, 'active') %}
+                PAI Enhanced · {% if zones | count == 1 %}Zone {{ zones[0].zone }} à vérifier{% else %}{{ zones | count }} zones à vérifier{% endif %}
+              message: |-
+                {% set classes = {'motion': 'Mouvement', 'door': 'Porte', 'window': 'Fenêtre',
+                  'opening': 'Ouverture', 'problem': 'Problème', 'safety': 'Sécurité',
+                  'moisture': 'Humidité', 'smoke': 'Fumée', 'carbon_monoxide': 'Monoxyde de carbone',
+                  'heat': 'Chaleur'} -%}
+                {% macro name(text) -%}
+                {{ (text | replace(' ', ' ') | e) if text else 'Sans nom' }}
+                {%- endmacro -%}
+                Le panneau a signalé un changement de nom.
+
+                {% for item in state_attr(sensor, 'active') -%}
+                - **Zone {{ item.zone }}** · « {{ name(item.old_name) }} » → « {{ name(item.new_name) }} » · {{ classes.get(item.device_class, item.device_class) }} (`{{ item.device_class }}`)
+                {% endfor %}
+                Vérifiez le type de capteur, le nom personnalisé dans Home Assistant, la pièce et les automatisations liées à chaque zone.
+
+                **Une confirmation est requise dans la configuration de PAI Enhanced.**
+
+                Sélectionnez « Vérifiée » pour chaque zone contrôlée, enregistrez, puis redémarrez PAI Enhanced.
+      - conditions: "{{ is_state(sensor, 'off') and state_attr(sensor, 'active') == [] }}"
+        sequence:
+          - action: persistent_notification.dismiss
+            data:
+              notification_id: "{{ reminder_id }}"

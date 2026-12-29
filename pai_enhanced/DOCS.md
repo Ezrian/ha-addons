@@ -2,6 +2,8 @@
 
 Version expérimentale réservée aux essais du PRT3 ASCII. La validation sur matériel reste à faire, notamment pour les états d’alarme et la fin du délai de sortie. Garder le clavier physique accessible.
 
+**Mise à jour depuis la bêta 12 ou une version antérieure** — lire la [procédure de migration MQTT](#migration-mqtt-des-zones) avant de démarrer. Les appareils et entités des zones changent d’identifiants une fois.
+
 ## Préparer un essai
 
 1. Vérifier que le PRT3 est présenté à Home Assistant OS. Une seule application peut utiliser le port série à la fois. Arrêter le pont précédent avant de transférer le périphérique.
@@ -72,9 +74,9 @@ Ce délai s’applique avec ou sans saisie du code dans Home Assistant. PAI cess
 
 ## Vérifier la communication du PRT3
 
-Vérifier la ligne `PAI Enhanced 3.8.1-beta.12` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
+Vérifier la ligne `PAI Enhanced 3.8.1-beta.13` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
 
-Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT → PRT3**. La version logicielle « PAI Enhanced » identifie le connecteur. Le micrologiciel du module reste inconnu. La section **Diagnostic** contient huit entités.
+Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT → PRT3**. La version logicielle « PAI Enhanced » identifie le connecteur. Le micrologiciel du module reste inconnu. La section **Diagnostic** contient neuf entités après synchronisation.
 
 | Capteur | Valeur |
 | --- | --- |
@@ -86,6 +88,7 @@ Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT →
 | Recovered reads | Lectures périodiques réussies à la deuxième tentative après un délai dépassé ou un tampon plein |
 | Invalid frames | Trames non vides rejetées par le décodeur |
 | Last poll duration | Durée du dernier cycle de lecture en secondes, nouvelle tentative comprise |
+| Zones à vérifier | Problème si au moins un renommage reste à confirmer dans la sélection actuelle |
 
 Les quatre compteurs repartent de zéro au redémarrage de l’application. Si une trame invalide est suivie d’un délai dépassé puis d’une deuxième lecture réussie, **Invalid frames** et **Recovered reads** augmentent chacun de un. **Failed reads** reste inchangé. Un refus explicite termine la demande sans augmenter ces deux compteurs de lecture. Les commandes de contrôle ne sont jamais répétées automatiquement.
 
@@ -97,27 +100,60 @@ Dans **Configuration**, régler `LOGGING_LEVEL_CONSOLE` puis enregistrer et red�
 
 ## Classes des capteurs par zone
 
-Dans **Configuration**, ouvrir **Classes des capteurs par zone** et ajouter une ligne par groupe. Saisir les numéros du panneau et sélectionner la classe dans la liste. En mode YAML, remplacer uniquement la section `PRT3_ZONE_CLASSES`. Cet exemple fictif attribue la classe porte aux zones 2, 4, 5 et 6, et fenêtre à la zone 10.
+1. Démarrer l’application et attendre la fin des lectures du panneau. Rouvrir **PAI Enhanced → Configuration** si la page était déjà ouverte.
+2. En bas du formulaire, choisir la classe dans **Zone 017 · Classe du capteur**, par exemple `window` pour une fenêtre. Le numéro est fixe. Pour personnaliser le nom, ouvrir la fiche de l’appareil MQTT dans Home Assistant.
+3. Modifier les autres zones, enregistrer, puis redémarrer **PAI Enhanced** une fois. La classe publiée change à ce démarrage. Home Assistant peut rester en marche.
 
-```yaml
-PRT3_ZONE_CLASSES:
-  - zones: '2,4-6'
-    device_class: door
-  - zones: '10'
-    device_class: window
-```
+| Classe | Usage | Classe | Usage |
+| --- | --- | --- | --- |
+| `motion` | Mouvement, valeur initiale | `door` | Porte |
+| `window` | Fenêtre | `opening` | Ouverture |
+| `problem` | Problème | `safety` | Sécurité |
+| `moisture` | Humidité | `smoke` | Fumée |
+| `carbon_monoxide` | Monoxyde de carbone | `heat` | Chaleur |
 
-Les numéros doivent être compris entre 1 et 192, sans doublons ni plages inversées. PAI vérifie ces règles au démarrage. Les limites de lecture et le filtre `LIMITS.zone` restent indépendants. Utiliser `PRT3_ZONE_CLASSES: []` pour revenir aux classes de la bêta 2.
+Avec `LIMITS.zone` réglé sur `16-18,21` et un maximum de 18, PAI interroge les zones 016, 017 et 018. Une réponse vide crée un menu et s’affiche comme « Sans nom » dans les rappels. Sans réponse, PAI conserve les données antérieures. Il attend la première réponse pour ajouter une zone inconnue sans réglage. La [lecture du libellé](https://paradox.ee/wp-content/uploads/2024/02/ASCII.pdf#page=14) ne garantit pas la présence d’un détecteur.
 
-Enregistrer puis redémarrer l’application pour republier la découverte MQTT. Vérifier la classe de l’entité `open` et l’état du contact dans Home Assistant. Les identifiants uniques, les sujets MQTT et les valeurs publiées restent inchangés.
+Laisser désactivé l’affichage des options facultatives inutilisées. Cette commande du formulaire natif peut révéler les 384 champs possibles. Ajouter un champ manuellement ne réactive aucune zone exclue. Pour éviter les conflits, attendre le démarrage complet avant d’enregistrer des modifications. Si le journal indique que les options n’ont pas pu être synchronisées, rouvrir le formulaire et redémarrer après avoir vérifié la connexion au Supervisor.
 
-Une classe modifie la présentation du contact. PAI peut aussi signaler un contact ouvert en cas de sabotage. Vérifier le comportement du détecteur avant de choisir une classe de sécurité ou de modifier une automatisation. La classe `problem` permet de signaler un problème sans en préciser la cause.
+La classe concerne uniquement `open`. L’autoprotection conserve `tamper`. PAI peut aussi signaler un contact ouvert en cas de sabotage. Vérifier le comportement du détecteur avant de choisir une classe de sécurité ou de modifier une automatisation.
+
+## Vérifier un changement de nom
+
+La première réponse sert de référence. À chaque démarrage, PAI compare les noms du panneau pour le même numéro, y compris la casse, la ponctuation, les espaces au début ou entre les mots et les passages à un nom vide. Le remplissage final du champ de 16 caractères rend certains espaces de fin indétectables. Un nom personnalisé dans Home Assistant ne déclenche aucune demande.
+
+1. Dans **MQTT → PRT3 → Zones à vérifier**, lire les attributs ou consulter la notification. Par exemple, la zone 017 est passée de « Porte avant » à « Fenêtre bureau ».
+2. Vérifier sur place le capteur, sa classe, sa pièce, son nom personnalisé et les automatisations. **Les états continuent d’être publiés pendant la vérification.** Une fenêtre réaffectée à la zone 017 peut encore allumer la lumière de l’entrée.
+3. Dans **PAI Enhanced → Configuration**, ajuster éventuellement la classe puis choisir **Vérifiée** dans **Zone 017 · Vérification**. Enregistrer et redémarrer l’application. Chaque zone exige son propre choix. Modifier uniquement la classe ou fermer le rappel laisse la vérification ouverte.
+
+Au redémarrage, le menu de vérification disparaît si le panneau confirme le même nom. Une autre modification remplace le changement à examiner et exige une nouvelle confirmation. En l’absence de réponse, vérifier à nouveau après le retour du panneau.
+
+Le sujet `<MQTT_BASE_TOPIC>/diagnostics/prt3/zone_reviews` contient deux listes. Les entrées de `active` donnent `zone`, `old_name`, `new_name` et `device_class`. Les numéros de `suspended` correspondent aux vérifications exclues par `LIMITS.zone` ou `PRT3_MAX_ZONES`. Si seule la zone 017 reste suspendue, le diagnostic est normal et le rappel disparaît. Sa classe et sa demande reviennent à la réintégration.
+
+Le fichier privé `/data/prt3_zones_<port>.json` conserve les classes et l’historique utile par chemin série. Les noms figurent aussi dans les messages MQTT conservés et les notifications. Limiter l’accès au courtier, aux sauvegardes et aux traces d’automatisation.
+
+### Activer la notification persistante
+
+1. [Importer le Blueprint dans Home Assistant](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FEzrian%2Fha-addons%2Fblob%2Fbeta%2Fblueprints%2Fautomation%2Fpai_enhanced%2Fzones_a_verifier.yaml). Pour une installation manuelle, copier [zones_a_verifier.yaml](https://github.com/Ezrian/ha-addons/blob/beta/blueprints/automation/pai_enhanced/zones_a_verifier.yaml) dans `/config/blueprints/automation/pai_enhanced/` et recharger les automatisations.
+2. Créer une automatisation à partir du Blueprint **PAI Enhanced · Zones à vérifier** et sélectionner le diagnostic MQTT **Zones à vérifier** du bon PRT3.
+
+Une seule notification regroupe les zones actives pour ce capteur. Elle se met à jour après une confirmation partielle et disparaît quand la liste active est vide.
+
+## Migration MQTT des zones
+
+**Avant la mise à jour**, sauvegarder Home Assistant, les données de l’application et la configuration du courtier. Relever les numéros, les deux entités par zone, les noms personnalisés, les pièces et les références dans les automatisations, tableaux de bord et abonnements MQTT. Désactiver temporairement les règles qui pourraient agir sur le mauvais capteur.
+
+1. Arrêter l’ancienne version. Garder le même chemin série et le même préfixe MQTT. Démarrer la bêta 13 avant de réenregistrer le formulaire. PAI convertit les anciens groupes `PRT3_ZONE_CLASSES` encore enregistrés dans le Supervisor. Par exemple, `2,4-6` avec `door` affecte cette classe à 002, 004, 005 et 006, y compris les numéros masqués. Vérifier les classes après cette première lecture. Le Supervisor peut signaler l’ancienne clé jusqu’à sa conversion.
+2. Retrouver les appareils à partir de **Zone (017)** et du panneau associé. Vérifier individuellement les deux états. Les identifiants MQTT deviennent `Paradox_<centrale>_prt3_zone_017` et `paradox_<centrale>_prt3_zone_017_open` ou `…_tamper`. Les sujets deviennent `<MQTT_BASE_TOPIC>/states/prt3/zones/017/open` et `…/017/tamper`. Le segment `prt3` évite de confondre une ancienne zone nommée « 017 » avec l’entrée 017.
+3. Remapper les références et rétablir les pièces et les noms personnalisés au besoin. L’historique peut être interrompu à cette migration. Les renommages suivants conservent l’identité du numéro sur la même centrale.
+4. Repérer les [anciennes découvertes conservées](https://www.home-assistant.io/integrations/mqtt/#using-retained-config-messages) sur le courtier. Comparer leur `unique_id` et leur `state_topic` au relevé initial. Pour chaque ancienne entrée confirmée, publier un message vide avec conservation sur son sujet exact `homeassistant/binary_sensor/<centrale>/zone_<ancienne_clé>_<propriété>/config`. Préserver les nouvelles entrées `prt3_zone_…` et les autres appareils. PAI ne supprime rien automatiquement du courtier.
+5. Redémarrer PAI, contrôler les états et les références, puis réactiver les règles vérifiées. En cas de retour à la version antérieure, restaurer la sauvegarde et les anciens réglages.
 
 ## Numéro de zone et nom de l’appareil
 
 Dans **Paramètres → Appareils et services → MQTT**, ouvrir la fiche d’un appareil de zone. Dans les informations de l’appareil, **Zone (017)** correspond à la zone 17 du panneau. Le numéro conserve ses trois chiffres, même si certaines zones sont exclues des lectures.
 
-PAI publie ce numéro dans le champ MQTT `model_id` lors de la découverte. Le modèle reste `Zone`. Le nom de l’appareil, les identifiants et les sujets MQTT sont conservés. Aucun capteur supplémentaire n’est créé.
+PAI publie ce numéro dans le champ MQTT `model_id` lors de la découverte. Le modèle reste `Zone`. Même si plusieurs zones portent le même nom, chaque numéro conserve son appareil.
 
 ## Noms des entités et autoprotection
 
@@ -126,7 +162,7 @@ Depuis la bêta 4, l’appareil porte le nom de la zone et [Home Assistant nomme
 - **Mouvement** (`open`) indique l’état du contact.
 - **Manipulation** (`tamper`) indique que le panneau signale une atteinte à l’autoprotection de la zone. La disponibilité de ce signal dépend du détecteur, du câblage et de la configuration du panneau.
 
-Pour la mise à jour, conserver les options et les entités MQTT existantes. Un nom personnalisé dans Home Assistant peut continuer à s’afficher. Dans ce cas, vérifier le nom personnalisé dans les paramètres de l’entité. Le nom complet peut aussi inclure le nom de l’appareil selon la vue.
+Un nom personnalisé dans Home Assistant peut continuer à s’afficher après un renommage sur le panneau. Vérifier le nom dans les paramètres de l’appareil et de l’entité. Le nom complet peut aussi inclure le nom de l’appareil selon la vue.
 
 ## États attendus au clavier
 

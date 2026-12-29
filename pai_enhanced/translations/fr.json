@@ -4,20 +4,6 @@
       "name": "Niveau de journalisation",
       "description": "INFO par défaut. DEBUG ajoute des détails pour le dépannage. WARNING conserve les avertissements et les erreurs. ERROR conserve les erreurs. Redémarrer après modification."
     },
-    "PRT3_ZONE_CLASSES": {
-      "name": "Classes des capteurs par zone",
-      "description": "Ajouter une ligne par groupe de zones. Les zones sans classe conservent la détection de mouvement. Enregistrer puis redémarrer l’application.",
-      "fields": {
-        "zones": {
-          "name": "Numéros de zones",
-          "description": "Exemple numérique 2,4-6. Chaque zone doit apparaître une seule fois."
-        },
-        "device_class": {
-          "name": "Classe Home Assistant",
-          "description": "Modifie la présentation du contact ouvert. Vérifier la signification du contact avant de choisir une classe de sécurité."
-        }
-      }
-    },
     "PRT3_SERIAL_PORT": {
       "name": "Port série du PRT3",
       "description": "Vérifier le chemin dans le matériel de Home Assistant. Préférer /dev/serial/by-id/ si disponible."
@@ -48,7 +34,1351 @@
     },
     "PRT3_MAX_ZONES": {
       "name": "Dernier numéro de zone à interroger",
-      "description": "Utiliser le numéro le plus élevé, même si la numérotation comporte des interruptions."
+      "description": "Les menus de classe apparaissent en bas du formulaire après le démarrage, selon cette limite et LIMITS.zone. Enregistrer et redémarrer PAI Enhanced pour appliquer les changements."
+    },
+    "PRT3_ZONE_001_CLASS": {
+      "name": "Zone 001 · Classe du capteur"
+    },
+    "PRT3_ZONE_001_REVIEW": {
+      "name": "Zone 001 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_002_CLASS": {
+      "name": "Zone 002 · Classe du capteur"
+    },
+    "PRT3_ZONE_002_REVIEW": {
+      "name": "Zone 002 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_003_CLASS": {
+      "name": "Zone 003 · Classe du capteur"
+    },
+    "PRT3_ZONE_003_REVIEW": {
+      "name": "Zone 003 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_004_CLASS": {
+      "name": "Zone 004 · Classe du capteur"
+    },
+    "PRT3_ZONE_004_REVIEW": {
+      "name": "Zone 004 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_005_CLASS": {
+      "name": "Zone 005 · Classe du capteur"
+    },
+    "PRT3_ZONE_005_REVIEW": {
+      "name": "Zone 005 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_006_CLASS": {
+      "name": "Zone 006 · Classe du capteur"
+    },
+    "PRT3_ZONE_006_REVIEW": {
+      "name": "Zone 006 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_007_CLASS": {
+      "name": "Zone 007 · Classe du capteur"
+    },
+    "PRT3_ZONE_007_REVIEW": {
+      "name": "Zone 007 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_008_CLASS": {
+      "name": "Zone 008 · Classe du capteur"
+    },
+    "PRT3_ZONE_008_REVIEW": {
+      "name": "Zone 008 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_009_CLASS": {
+      "name": "Zone 009 · Classe du capteur"
+    },
+    "PRT3_ZONE_009_REVIEW": {
+      "name": "Zone 009 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_010_CLASS": {
+      "name": "Zone 010 · Classe du capteur"
+    },
+    "PRT3_ZONE_010_REVIEW": {
+      "name": "Zone 010 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_011_CLASS": {
+      "name": "Zone 011 · Classe du capteur"
+    },
+    "PRT3_ZONE_011_REVIEW": {
+      "name": "Zone 011 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_012_CLASS": {
+      "name": "Zone 012 · Classe du capteur"
+    },
+    "PRT3_ZONE_012_REVIEW": {
+      "name": "Zone 012 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_013_CLASS": {
+      "name": "Zone 013 · Classe du capteur"
+    },
+    "PRT3_ZONE_013_REVIEW": {
+      "name": "Zone 013 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_014_CLASS": {
+      "name": "Zone 014 · Classe du capteur"
+    },
+    "PRT3_ZONE_014_REVIEW": {
+      "name": "Zone 014 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_015_CLASS": {
+      "name": "Zone 015 · Classe du capteur"
+    },
+    "PRT3_ZONE_015_REVIEW": {
+      "name": "Zone 015 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_016_CLASS": {
+      "name": "Zone 016 · Classe du capteur"
+    },
+    "PRT3_ZONE_016_REVIEW": {
+      "name": "Zone 016 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_017_CLASS": {
+      "name": "Zone 017 · Classe du capteur"
+    },
+    "PRT3_ZONE_017_REVIEW": {
+      "name": "Zone 017 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_018_CLASS": {
+      "name": "Zone 018 · Classe du capteur"
+    },
+    "PRT3_ZONE_018_REVIEW": {
+      "name": "Zone 018 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_019_CLASS": {
+      "name": "Zone 019 · Classe du capteur"
+    },
+    "PRT3_ZONE_019_REVIEW": {
+      "name": "Zone 019 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_020_CLASS": {
+      "name": "Zone 020 · Classe du capteur"
+    },
+    "PRT3_ZONE_020_REVIEW": {
+      "name": "Zone 020 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_021_CLASS": {
+      "name": "Zone 021 · Classe du capteur"
+    },
+    "PRT3_ZONE_021_REVIEW": {
+      "name": "Zone 021 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_022_CLASS": {
+      "name": "Zone 022 · Classe du capteur"
+    },
+    "PRT3_ZONE_022_REVIEW": {
+      "name": "Zone 022 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_023_CLASS": {
+      "name": "Zone 023 · Classe du capteur"
+    },
+    "PRT3_ZONE_023_REVIEW": {
+      "name": "Zone 023 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_024_CLASS": {
+      "name": "Zone 024 · Classe du capteur"
+    },
+    "PRT3_ZONE_024_REVIEW": {
+      "name": "Zone 024 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_025_CLASS": {
+      "name": "Zone 025 · Classe du capteur"
+    },
+    "PRT3_ZONE_025_REVIEW": {
+      "name": "Zone 025 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_026_CLASS": {
+      "name": "Zone 026 · Classe du capteur"
+    },
+    "PRT3_ZONE_026_REVIEW": {
+      "name": "Zone 026 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_027_CLASS": {
+      "name": "Zone 027 · Classe du capteur"
+    },
+    "PRT3_ZONE_027_REVIEW": {
+      "name": "Zone 027 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_028_CLASS": {
+      "name": "Zone 028 · Classe du capteur"
+    },
+    "PRT3_ZONE_028_REVIEW": {
+      "name": "Zone 028 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_029_CLASS": {
+      "name": "Zone 029 · Classe du capteur"
+    },
+    "PRT3_ZONE_029_REVIEW": {
+      "name": "Zone 029 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_030_CLASS": {
+      "name": "Zone 030 · Classe du capteur"
+    },
+    "PRT3_ZONE_030_REVIEW": {
+      "name": "Zone 030 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_031_CLASS": {
+      "name": "Zone 031 · Classe du capteur"
+    },
+    "PRT3_ZONE_031_REVIEW": {
+      "name": "Zone 031 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_032_CLASS": {
+      "name": "Zone 032 · Classe du capteur"
+    },
+    "PRT3_ZONE_032_REVIEW": {
+      "name": "Zone 032 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_033_CLASS": {
+      "name": "Zone 033 · Classe du capteur"
+    },
+    "PRT3_ZONE_033_REVIEW": {
+      "name": "Zone 033 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_034_CLASS": {
+      "name": "Zone 034 · Classe du capteur"
+    },
+    "PRT3_ZONE_034_REVIEW": {
+      "name": "Zone 034 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_035_CLASS": {
+      "name": "Zone 035 · Classe du capteur"
+    },
+    "PRT3_ZONE_035_REVIEW": {
+      "name": "Zone 035 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_036_CLASS": {
+      "name": "Zone 036 · Classe du capteur"
+    },
+    "PRT3_ZONE_036_REVIEW": {
+      "name": "Zone 036 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_037_CLASS": {
+      "name": "Zone 037 · Classe du capteur"
+    },
+    "PRT3_ZONE_037_REVIEW": {
+      "name": "Zone 037 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_038_CLASS": {
+      "name": "Zone 038 · Classe du capteur"
+    },
+    "PRT3_ZONE_038_REVIEW": {
+      "name": "Zone 038 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_039_CLASS": {
+      "name": "Zone 039 · Classe du capteur"
+    },
+    "PRT3_ZONE_039_REVIEW": {
+      "name": "Zone 039 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_040_CLASS": {
+      "name": "Zone 040 · Classe du capteur"
+    },
+    "PRT3_ZONE_040_REVIEW": {
+      "name": "Zone 040 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_041_CLASS": {
+      "name": "Zone 041 · Classe du capteur"
+    },
+    "PRT3_ZONE_041_REVIEW": {
+      "name": "Zone 041 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_042_CLASS": {
+      "name": "Zone 042 · Classe du capteur"
+    },
+    "PRT3_ZONE_042_REVIEW": {
+      "name": "Zone 042 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_043_CLASS": {
+      "name": "Zone 043 · Classe du capteur"
+    },
+    "PRT3_ZONE_043_REVIEW": {
+      "name": "Zone 043 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_044_CLASS": {
+      "name": "Zone 044 · Classe du capteur"
+    },
+    "PRT3_ZONE_044_REVIEW": {
+      "name": "Zone 044 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_045_CLASS": {
+      "name": "Zone 045 · Classe du capteur"
+    },
+    "PRT3_ZONE_045_REVIEW": {
+      "name": "Zone 045 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_046_CLASS": {
+      "name": "Zone 046 · Classe du capteur"
+    },
+    "PRT3_ZONE_046_REVIEW": {
+      "name": "Zone 046 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_047_CLASS": {
+      "name": "Zone 047 · Classe du capteur"
+    },
+    "PRT3_ZONE_047_REVIEW": {
+      "name": "Zone 047 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_048_CLASS": {
+      "name": "Zone 048 · Classe du capteur"
+    },
+    "PRT3_ZONE_048_REVIEW": {
+      "name": "Zone 048 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_049_CLASS": {
+      "name": "Zone 049 · Classe du capteur"
+    },
+    "PRT3_ZONE_049_REVIEW": {
+      "name": "Zone 049 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_050_CLASS": {
+      "name": "Zone 050 · Classe du capteur"
+    },
+    "PRT3_ZONE_050_REVIEW": {
+      "name": "Zone 050 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_051_CLASS": {
+      "name": "Zone 051 · Classe du capteur"
+    },
+    "PRT3_ZONE_051_REVIEW": {
+      "name": "Zone 051 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_052_CLASS": {
+      "name": "Zone 052 · Classe du capteur"
+    },
+    "PRT3_ZONE_052_REVIEW": {
+      "name": "Zone 052 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_053_CLASS": {
+      "name": "Zone 053 · Classe du capteur"
+    },
+    "PRT3_ZONE_053_REVIEW": {
+      "name": "Zone 053 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_054_CLASS": {
+      "name": "Zone 054 · Classe du capteur"
+    },
+    "PRT3_ZONE_054_REVIEW": {
+      "name": "Zone 054 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_055_CLASS": {
+      "name": "Zone 055 · Classe du capteur"
+    },
+    "PRT3_ZONE_055_REVIEW": {
+      "name": "Zone 055 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_056_CLASS": {
+      "name": "Zone 056 · Classe du capteur"
+    },
+    "PRT3_ZONE_056_REVIEW": {
+      "name": "Zone 056 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_057_CLASS": {
+      "name": "Zone 057 · Classe du capteur"
+    },
+    "PRT3_ZONE_057_REVIEW": {
+      "name": "Zone 057 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_058_CLASS": {
+      "name": "Zone 058 · Classe du capteur"
+    },
+    "PRT3_ZONE_058_REVIEW": {
+      "name": "Zone 058 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_059_CLASS": {
+      "name": "Zone 059 · Classe du capteur"
+    },
+    "PRT3_ZONE_059_REVIEW": {
+      "name": "Zone 059 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_060_CLASS": {
+      "name": "Zone 060 · Classe du capteur"
+    },
+    "PRT3_ZONE_060_REVIEW": {
+      "name": "Zone 060 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_061_CLASS": {
+      "name": "Zone 061 · Classe du capteur"
+    },
+    "PRT3_ZONE_061_REVIEW": {
+      "name": "Zone 061 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_062_CLASS": {
+      "name": "Zone 062 · Classe du capteur"
+    },
+    "PRT3_ZONE_062_REVIEW": {
+      "name": "Zone 062 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_063_CLASS": {
+      "name": "Zone 063 · Classe du capteur"
+    },
+    "PRT3_ZONE_063_REVIEW": {
+      "name": "Zone 063 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_064_CLASS": {
+      "name": "Zone 064 · Classe du capteur"
+    },
+    "PRT3_ZONE_064_REVIEW": {
+      "name": "Zone 064 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_065_CLASS": {
+      "name": "Zone 065 · Classe du capteur"
+    },
+    "PRT3_ZONE_065_REVIEW": {
+      "name": "Zone 065 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_066_CLASS": {
+      "name": "Zone 066 · Classe du capteur"
+    },
+    "PRT3_ZONE_066_REVIEW": {
+      "name": "Zone 066 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_067_CLASS": {
+      "name": "Zone 067 · Classe du capteur"
+    },
+    "PRT3_ZONE_067_REVIEW": {
+      "name": "Zone 067 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_068_CLASS": {
+      "name": "Zone 068 · Classe du capteur"
+    },
+    "PRT3_ZONE_068_REVIEW": {
+      "name": "Zone 068 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_069_CLASS": {
+      "name": "Zone 069 · Classe du capteur"
+    },
+    "PRT3_ZONE_069_REVIEW": {
+      "name": "Zone 069 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_070_CLASS": {
+      "name": "Zone 070 · Classe du capteur"
+    },
+    "PRT3_ZONE_070_REVIEW": {
+      "name": "Zone 070 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_071_CLASS": {
+      "name": "Zone 071 · Classe du capteur"
+    },
+    "PRT3_ZONE_071_REVIEW": {
+      "name": "Zone 071 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_072_CLASS": {
+      "name": "Zone 072 · Classe du capteur"
+    },
+    "PRT3_ZONE_072_REVIEW": {
+      "name": "Zone 072 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_073_CLASS": {
+      "name": "Zone 073 · Classe du capteur"
+    },
+    "PRT3_ZONE_073_REVIEW": {
+      "name": "Zone 073 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_074_CLASS": {
+      "name": "Zone 074 · Classe du capteur"
+    },
+    "PRT3_ZONE_074_REVIEW": {
+      "name": "Zone 074 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_075_CLASS": {
+      "name": "Zone 075 · Classe du capteur"
+    },
+    "PRT3_ZONE_075_REVIEW": {
+      "name": "Zone 075 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_076_CLASS": {
+      "name": "Zone 076 · Classe du capteur"
+    },
+    "PRT3_ZONE_076_REVIEW": {
+      "name": "Zone 076 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_077_CLASS": {
+      "name": "Zone 077 · Classe du capteur"
+    },
+    "PRT3_ZONE_077_REVIEW": {
+      "name": "Zone 077 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_078_CLASS": {
+      "name": "Zone 078 · Classe du capteur"
+    },
+    "PRT3_ZONE_078_REVIEW": {
+      "name": "Zone 078 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_079_CLASS": {
+      "name": "Zone 079 · Classe du capteur"
+    },
+    "PRT3_ZONE_079_REVIEW": {
+      "name": "Zone 079 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_080_CLASS": {
+      "name": "Zone 080 · Classe du capteur"
+    },
+    "PRT3_ZONE_080_REVIEW": {
+      "name": "Zone 080 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_081_CLASS": {
+      "name": "Zone 081 · Classe du capteur"
+    },
+    "PRT3_ZONE_081_REVIEW": {
+      "name": "Zone 081 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_082_CLASS": {
+      "name": "Zone 082 · Classe du capteur"
+    },
+    "PRT3_ZONE_082_REVIEW": {
+      "name": "Zone 082 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_083_CLASS": {
+      "name": "Zone 083 · Classe du capteur"
+    },
+    "PRT3_ZONE_083_REVIEW": {
+      "name": "Zone 083 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_084_CLASS": {
+      "name": "Zone 084 · Classe du capteur"
+    },
+    "PRT3_ZONE_084_REVIEW": {
+      "name": "Zone 084 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_085_CLASS": {
+      "name": "Zone 085 · Classe du capteur"
+    },
+    "PRT3_ZONE_085_REVIEW": {
+      "name": "Zone 085 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_086_CLASS": {
+      "name": "Zone 086 · Classe du capteur"
+    },
+    "PRT3_ZONE_086_REVIEW": {
+      "name": "Zone 086 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_087_CLASS": {
+      "name": "Zone 087 · Classe du capteur"
+    },
+    "PRT3_ZONE_087_REVIEW": {
+      "name": "Zone 087 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_088_CLASS": {
+      "name": "Zone 088 · Classe du capteur"
+    },
+    "PRT3_ZONE_088_REVIEW": {
+      "name": "Zone 088 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_089_CLASS": {
+      "name": "Zone 089 · Classe du capteur"
+    },
+    "PRT3_ZONE_089_REVIEW": {
+      "name": "Zone 089 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_090_CLASS": {
+      "name": "Zone 090 · Classe du capteur"
+    },
+    "PRT3_ZONE_090_REVIEW": {
+      "name": "Zone 090 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_091_CLASS": {
+      "name": "Zone 091 · Classe du capteur"
+    },
+    "PRT3_ZONE_091_REVIEW": {
+      "name": "Zone 091 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_092_CLASS": {
+      "name": "Zone 092 · Classe du capteur"
+    },
+    "PRT3_ZONE_092_REVIEW": {
+      "name": "Zone 092 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_093_CLASS": {
+      "name": "Zone 093 · Classe du capteur"
+    },
+    "PRT3_ZONE_093_REVIEW": {
+      "name": "Zone 093 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_094_CLASS": {
+      "name": "Zone 094 · Classe du capteur"
+    },
+    "PRT3_ZONE_094_REVIEW": {
+      "name": "Zone 094 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_095_CLASS": {
+      "name": "Zone 095 · Classe du capteur"
+    },
+    "PRT3_ZONE_095_REVIEW": {
+      "name": "Zone 095 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_096_CLASS": {
+      "name": "Zone 096 · Classe du capteur"
+    },
+    "PRT3_ZONE_096_REVIEW": {
+      "name": "Zone 096 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_097_CLASS": {
+      "name": "Zone 097 · Classe du capteur"
+    },
+    "PRT3_ZONE_097_REVIEW": {
+      "name": "Zone 097 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_098_CLASS": {
+      "name": "Zone 098 · Classe du capteur"
+    },
+    "PRT3_ZONE_098_REVIEW": {
+      "name": "Zone 098 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_099_CLASS": {
+      "name": "Zone 099 · Classe du capteur"
+    },
+    "PRT3_ZONE_099_REVIEW": {
+      "name": "Zone 099 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_100_CLASS": {
+      "name": "Zone 100 · Classe du capteur"
+    },
+    "PRT3_ZONE_100_REVIEW": {
+      "name": "Zone 100 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_101_CLASS": {
+      "name": "Zone 101 · Classe du capteur"
+    },
+    "PRT3_ZONE_101_REVIEW": {
+      "name": "Zone 101 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_102_CLASS": {
+      "name": "Zone 102 · Classe du capteur"
+    },
+    "PRT3_ZONE_102_REVIEW": {
+      "name": "Zone 102 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_103_CLASS": {
+      "name": "Zone 103 · Classe du capteur"
+    },
+    "PRT3_ZONE_103_REVIEW": {
+      "name": "Zone 103 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_104_CLASS": {
+      "name": "Zone 104 · Classe du capteur"
+    },
+    "PRT3_ZONE_104_REVIEW": {
+      "name": "Zone 104 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_105_CLASS": {
+      "name": "Zone 105 · Classe du capteur"
+    },
+    "PRT3_ZONE_105_REVIEW": {
+      "name": "Zone 105 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_106_CLASS": {
+      "name": "Zone 106 · Classe du capteur"
+    },
+    "PRT3_ZONE_106_REVIEW": {
+      "name": "Zone 106 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_107_CLASS": {
+      "name": "Zone 107 · Classe du capteur"
+    },
+    "PRT3_ZONE_107_REVIEW": {
+      "name": "Zone 107 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_108_CLASS": {
+      "name": "Zone 108 · Classe du capteur"
+    },
+    "PRT3_ZONE_108_REVIEW": {
+      "name": "Zone 108 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_109_CLASS": {
+      "name": "Zone 109 · Classe du capteur"
+    },
+    "PRT3_ZONE_109_REVIEW": {
+      "name": "Zone 109 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_110_CLASS": {
+      "name": "Zone 110 · Classe du capteur"
+    },
+    "PRT3_ZONE_110_REVIEW": {
+      "name": "Zone 110 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_111_CLASS": {
+      "name": "Zone 111 · Classe du capteur"
+    },
+    "PRT3_ZONE_111_REVIEW": {
+      "name": "Zone 111 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_112_CLASS": {
+      "name": "Zone 112 · Classe du capteur"
+    },
+    "PRT3_ZONE_112_REVIEW": {
+      "name": "Zone 112 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_113_CLASS": {
+      "name": "Zone 113 · Classe du capteur"
+    },
+    "PRT3_ZONE_113_REVIEW": {
+      "name": "Zone 113 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_114_CLASS": {
+      "name": "Zone 114 · Classe du capteur"
+    },
+    "PRT3_ZONE_114_REVIEW": {
+      "name": "Zone 114 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_115_CLASS": {
+      "name": "Zone 115 · Classe du capteur"
+    },
+    "PRT3_ZONE_115_REVIEW": {
+      "name": "Zone 115 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_116_CLASS": {
+      "name": "Zone 116 · Classe du capteur"
+    },
+    "PRT3_ZONE_116_REVIEW": {
+      "name": "Zone 116 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_117_CLASS": {
+      "name": "Zone 117 · Classe du capteur"
+    },
+    "PRT3_ZONE_117_REVIEW": {
+      "name": "Zone 117 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_118_CLASS": {
+      "name": "Zone 118 · Classe du capteur"
+    },
+    "PRT3_ZONE_118_REVIEW": {
+      "name": "Zone 118 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_119_CLASS": {
+      "name": "Zone 119 · Classe du capteur"
+    },
+    "PRT3_ZONE_119_REVIEW": {
+      "name": "Zone 119 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_120_CLASS": {
+      "name": "Zone 120 · Classe du capteur"
+    },
+    "PRT3_ZONE_120_REVIEW": {
+      "name": "Zone 120 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_121_CLASS": {
+      "name": "Zone 121 · Classe du capteur"
+    },
+    "PRT3_ZONE_121_REVIEW": {
+      "name": "Zone 121 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_122_CLASS": {
+      "name": "Zone 122 · Classe du capteur"
+    },
+    "PRT3_ZONE_122_REVIEW": {
+      "name": "Zone 122 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_123_CLASS": {
+      "name": "Zone 123 · Classe du capteur"
+    },
+    "PRT3_ZONE_123_REVIEW": {
+      "name": "Zone 123 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_124_CLASS": {
+      "name": "Zone 124 · Classe du capteur"
+    },
+    "PRT3_ZONE_124_REVIEW": {
+      "name": "Zone 124 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_125_CLASS": {
+      "name": "Zone 125 · Classe du capteur"
+    },
+    "PRT3_ZONE_125_REVIEW": {
+      "name": "Zone 125 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_126_CLASS": {
+      "name": "Zone 126 · Classe du capteur"
+    },
+    "PRT3_ZONE_126_REVIEW": {
+      "name": "Zone 126 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_127_CLASS": {
+      "name": "Zone 127 · Classe du capteur"
+    },
+    "PRT3_ZONE_127_REVIEW": {
+      "name": "Zone 127 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_128_CLASS": {
+      "name": "Zone 128 · Classe du capteur"
+    },
+    "PRT3_ZONE_128_REVIEW": {
+      "name": "Zone 128 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_129_CLASS": {
+      "name": "Zone 129 · Classe du capteur"
+    },
+    "PRT3_ZONE_129_REVIEW": {
+      "name": "Zone 129 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_130_CLASS": {
+      "name": "Zone 130 · Classe du capteur"
+    },
+    "PRT3_ZONE_130_REVIEW": {
+      "name": "Zone 130 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_131_CLASS": {
+      "name": "Zone 131 · Classe du capteur"
+    },
+    "PRT3_ZONE_131_REVIEW": {
+      "name": "Zone 131 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_132_CLASS": {
+      "name": "Zone 132 · Classe du capteur"
+    },
+    "PRT3_ZONE_132_REVIEW": {
+      "name": "Zone 132 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_133_CLASS": {
+      "name": "Zone 133 · Classe du capteur"
+    },
+    "PRT3_ZONE_133_REVIEW": {
+      "name": "Zone 133 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_134_CLASS": {
+      "name": "Zone 134 · Classe du capteur"
+    },
+    "PRT3_ZONE_134_REVIEW": {
+      "name": "Zone 134 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_135_CLASS": {
+      "name": "Zone 135 · Classe du capteur"
+    },
+    "PRT3_ZONE_135_REVIEW": {
+      "name": "Zone 135 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_136_CLASS": {
+      "name": "Zone 136 · Classe du capteur"
+    },
+    "PRT3_ZONE_136_REVIEW": {
+      "name": "Zone 136 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_137_CLASS": {
+      "name": "Zone 137 · Classe du capteur"
+    },
+    "PRT3_ZONE_137_REVIEW": {
+      "name": "Zone 137 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_138_CLASS": {
+      "name": "Zone 138 · Classe du capteur"
+    },
+    "PRT3_ZONE_138_REVIEW": {
+      "name": "Zone 138 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_139_CLASS": {
+      "name": "Zone 139 · Classe du capteur"
+    },
+    "PRT3_ZONE_139_REVIEW": {
+      "name": "Zone 139 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_140_CLASS": {
+      "name": "Zone 140 · Classe du capteur"
+    },
+    "PRT3_ZONE_140_REVIEW": {
+      "name": "Zone 140 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_141_CLASS": {
+      "name": "Zone 141 · Classe du capteur"
+    },
+    "PRT3_ZONE_141_REVIEW": {
+      "name": "Zone 141 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_142_CLASS": {
+      "name": "Zone 142 · Classe du capteur"
+    },
+    "PRT3_ZONE_142_REVIEW": {
+      "name": "Zone 142 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_143_CLASS": {
+      "name": "Zone 143 · Classe du capteur"
+    },
+    "PRT3_ZONE_143_REVIEW": {
+      "name": "Zone 143 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_144_CLASS": {
+      "name": "Zone 144 · Classe du capteur"
+    },
+    "PRT3_ZONE_144_REVIEW": {
+      "name": "Zone 144 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_145_CLASS": {
+      "name": "Zone 145 · Classe du capteur"
+    },
+    "PRT3_ZONE_145_REVIEW": {
+      "name": "Zone 145 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_146_CLASS": {
+      "name": "Zone 146 · Classe du capteur"
+    },
+    "PRT3_ZONE_146_REVIEW": {
+      "name": "Zone 146 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_147_CLASS": {
+      "name": "Zone 147 · Classe du capteur"
+    },
+    "PRT3_ZONE_147_REVIEW": {
+      "name": "Zone 147 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_148_CLASS": {
+      "name": "Zone 148 · Classe du capteur"
+    },
+    "PRT3_ZONE_148_REVIEW": {
+      "name": "Zone 148 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_149_CLASS": {
+      "name": "Zone 149 · Classe du capteur"
+    },
+    "PRT3_ZONE_149_REVIEW": {
+      "name": "Zone 149 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_150_CLASS": {
+      "name": "Zone 150 · Classe du capteur"
+    },
+    "PRT3_ZONE_150_REVIEW": {
+      "name": "Zone 150 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_151_CLASS": {
+      "name": "Zone 151 · Classe du capteur"
+    },
+    "PRT3_ZONE_151_REVIEW": {
+      "name": "Zone 151 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_152_CLASS": {
+      "name": "Zone 152 · Classe du capteur"
+    },
+    "PRT3_ZONE_152_REVIEW": {
+      "name": "Zone 152 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_153_CLASS": {
+      "name": "Zone 153 · Classe du capteur"
+    },
+    "PRT3_ZONE_153_REVIEW": {
+      "name": "Zone 153 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_154_CLASS": {
+      "name": "Zone 154 · Classe du capteur"
+    },
+    "PRT3_ZONE_154_REVIEW": {
+      "name": "Zone 154 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_155_CLASS": {
+      "name": "Zone 155 · Classe du capteur"
+    },
+    "PRT3_ZONE_155_REVIEW": {
+      "name": "Zone 155 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_156_CLASS": {
+      "name": "Zone 156 · Classe du capteur"
+    },
+    "PRT3_ZONE_156_REVIEW": {
+      "name": "Zone 156 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_157_CLASS": {
+      "name": "Zone 157 · Classe du capteur"
+    },
+    "PRT3_ZONE_157_REVIEW": {
+      "name": "Zone 157 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_158_CLASS": {
+      "name": "Zone 158 · Classe du capteur"
+    },
+    "PRT3_ZONE_158_REVIEW": {
+      "name": "Zone 158 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_159_CLASS": {
+      "name": "Zone 159 · Classe du capteur"
+    },
+    "PRT3_ZONE_159_REVIEW": {
+      "name": "Zone 159 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_160_CLASS": {
+      "name": "Zone 160 · Classe du capteur"
+    },
+    "PRT3_ZONE_160_REVIEW": {
+      "name": "Zone 160 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_161_CLASS": {
+      "name": "Zone 161 · Classe du capteur"
+    },
+    "PRT3_ZONE_161_REVIEW": {
+      "name": "Zone 161 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_162_CLASS": {
+      "name": "Zone 162 · Classe du capteur"
+    },
+    "PRT3_ZONE_162_REVIEW": {
+      "name": "Zone 162 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_163_CLASS": {
+      "name": "Zone 163 · Classe du capteur"
+    },
+    "PRT3_ZONE_163_REVIEW": {
+      "name": "Zone 163 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_164_CLASS": {
+      "name": "Zone 164 · Classe du capteur"
+    },
+    "PRT3_ZONE_164_REVIEW": {
+      "name": "Zone 164 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_165_CLASS": {
+      "name": "Zone 165 · Classe du capteur"
+    },
+    "PRT3_ZONE_165_REVIEW": {
+      "name": "Zone 165 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_166_CLASS": {
+      "name": "Zone 166 · Classe du capteur"
+    },
+    "PRT3_ZONE_166_REVIEW": {
+      "name": "Zone 166 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_167_CLASS": {
+      "name": "Zone 167 · Classe du capteur"
+    },
+    "PRT3_ZONE_167_REVIEW": {
+      "name": "Zone 167 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_168_CLASS": {
+      "name": "Zone 168 · Classe du capteur"
+    },
+    "PRT3_ZONE_168_REVIEW": {
+      "name": "Zone 168 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_169_CLASS": {
+      "name": "Zone 169 · Classe du capteur"
+    },
+    "PRT3_ZONE_169_REVIEW": {
+      "name": "Zone 169 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_170_CLASS": {
+      "name": "Zone 170 · Classe du capteur"
+    },
+    "PRT3_ZONE_170_REVIEW": {
+      "name": "Zone 170 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_171_CLASS": {
+      "name": "Zone 171 · Classe du capteur"
+    },
+    "PRT3_ZONE_171_REVIEW": {
+      "name": "Zone 171 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_172_CLASS": {
+      "name": "Zone 172 · Classe du capteur"
+    },
+    "PRT3_ZONE_172_REVIEW": {
+      "name": "Zone 172 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_173_CLASS": {
+      "name": "Zone 173 · Classe du capteur"
+    },
+    "PRT3_ZONE_173_REVIEW": {
+      "name": "Zone 173 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_174_CLASS": {
+      "name": "Zone 174 · Classe du capteur"
+    },
+    "PRT3_ZONE_174_REVIEW": {
+      "name": "Zone 174 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_175_CLASS": {
+      "name": "Zone 175 · Classe du capteur"
+    },
+    "PRT3_ZONE_175_REVIEW": {
+      "name": "Zone 175 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_176_CLASS": {
+      "name": "Zone 176 · Classe du capteur"
+    },
+    "PRT3_ZONE_176_REVIEW": {
+      "name": "Zone 176 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_177_CLASS": {
+      "name": "Zone 177 · Classe du capteur"
+    },
+    "PRT3_ZONE_177_REVIEW": {
+      "name": "Zone 177 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_178_CLASS": {
+      "name": "Zone 178 · Classe du capteur"
+    },
+    "PRT3_ZONE_178_REVIEW": {
+      "name": "Zone 178 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_179_CLASS": {
+      "name": "Zone 179 · Classe du capteur"
+    },
+    "PRT3_ZONE_179_REVIEW": {
+      "name": "Zone 179 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_180_CLASS": {
+      "name": "Zone 180 · Classe du capteur"
+    },
+    "PRT3_ZONE_180_REVIEW": {
+      "name": "Zone 180 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_181_CLASS": {
+      "name": "Zone 181 · Classe du capteur"
+    },
+    "PRT3_ZONE_181_REVIEW": {
+      "name": "Zone 181 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_182_CLASS": {
+      "name": "Zone 182 · Classe du capteur"
+    },
+    "PRT3_ZONE_182_REVIEW": {
+      "name": "Zone 182 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_183_CLASS": {
+      "name": "Zone 183 · Classe du capteur"
+    },
+    "PRT3_ZONE_183_REVIEW": {
+      "name": "Zone 183 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_184_CLASS": {
+      "name": "Zone 184 · Classe du capteur"
+    },
+    "PRT3_ZONE_184_REVIEW": {
+      "name": "Zone 184 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_185_CLASS": {
+      "name": "Zone 185 · Classe du capteur"
+    },
+    "PRT3_ZONE_185_REVIEW": {
+      "name": "Zone 185 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_186_CLASS": {
+      "name": "Zone 186 · Classe du capteur"
+    },
+    "PRT3_ZONE_186_REVIEW": {
+      "name": "Zone 186 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_187_CLASS": {
+      "name": "Zone 187 · Classe du capteur"
+    },
+    "PRT3_ZONE_187_REVIEW": {
+      "name": "Zone 187 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_188_CLASS": {
+      "name": "Zone 188 · Classe du capteur"
+    },
+    "PRT3_ZONE_188_REVIEW": {
+      "name": "Zone 188 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_189_CLASS": {
+      "name": "Zone 189 · Classe du capteur"
+    },
+    "PRT3_ZONE_189_REVIEW": {
+      "name": "Zone 189 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_190_CLASS": {
+      "name": "Zone 190 · Classe du capteur"
+    },
+    "PRT3_ZONE_190_REVIEW": {
+      "name": "Zone 190 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_191_CLASS": {
+      "name": "Zone 191 · Classe du capteur"
+    },
+    "PRT3_ZONE_191_REVIEW": {
+      "name": "Zone 191 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
+    },
+    "PRT3_ZONE_192_CLASS": {
+      "name": "Zone 192 · Classe du capteur"
+    },
+    "PRT3_ZONE_192_REVIEW": {
+      "name": "Zone 192 · Vérification",
+      "description": "Nom modifié sur le panneau. Consulter « Zones à vérifier », puis choisir « Vérifiée », enregistrer et redémarrer PAI Enhanced."
     }
   }
 }
