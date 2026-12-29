@@ -30,6 +30,24 @@ L’option **Demander le code dans Home Assistant** est désactivée par défaut
 
 Pour revenir au fonctionnement précédent, désactiver l’option, rétablir le code enregistré si nécessaire, puis enregistrer et redémarrer l’application.
 
+## Utilisateurs dans le journal
+
+Au niveau `INFO`, PAI affiche le nom enregistré dans le panneau pour chaque événement qui identifie un utilisateur. Si plusieurs personnes utilisent le même code, elles apparaissent sous le même nom.
+
+Dans **Configuration → Dernier numéro d’utilisateur à lire** (`PRT3_MAX_USERS`), conserver la valeur actuelle si elle couvre déjà les utilisateurs voulus. Pour inclure l’utilisateur 008, choisir au moins 8. La valeur 0 désactive la lecture des noms. Après une modification, enregistrer et redémarrer l’application.
+
+Avec un utilisateur fictif nommé Camille, le journal peut afficher ces lignes.
+
+```text
+PRT3 system event: G005N003A000 - code entered, user: Camille (#003)
+PRT3 system event: G010N003A001 - partition 1 armed, user: Camille (#003)
+PRT3 system event: G014N003A001 - partition 1 disarmed, user: Camille (#003)
+```
+
+La ligne `G005` indique uniquement une saisie de code. Elle peut provenir du clavier physique et rester sans confirmation d’armement ou de désarmement. PAI utilise le numéro transmis avec chaque événement pour éviter d’attribuer une action à la dernière personne ayant saisi un code.
+
+Si le nom est absent, entièrement numérique ou illisible, PAI affiche le numéro seul, par exemple `#003`. Les nouveaux libellés restent dans le journal local. PAI ne les ajoute ni aux résultats de commande ni aux événements bruts MQTT. Masquer les noms avant de partager le journal.
+
 ## Délai de sortie
 
 Dans **Configuration → Délai de sortie (secondes)**, saisir la durée du décompte du clavier. Pour deux minutes, garder **120**. Enregistrer et redémarrer l’application. Cette valeur s’applique à toutes les partitions. Chaque partition suit son propre décompte. Le réglage ne modifie pas la programmation du panneau.
@@ -54,7 +72,7 @@ Ce délai s’applique avec ou sans saisie du code dans Home Assistant. PAI cess
 
 ## Vérifier la communication du PRT3
 
-Vérifier la ligne `PAI Enhanced 3.8.1-beta.11` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
+Vérifier la ligne `PAI Enhanced 3.8.1-beta.12` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
 
 Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT → PRT3**. La version logicielle « PAI Enhanced » identifie le connecteur. Le micrologiciel du module reste inconnu. La section **Diagnostic** contient huit entités.
 

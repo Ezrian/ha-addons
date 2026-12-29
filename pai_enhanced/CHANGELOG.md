@@ -1,3 +1,9 @@
+# 3.8.1-beta.12
+
+- Le [journal PAI](DOCS.md#utilisateurs-dans-le-journal) affiche le nom et le numéro de l’utilisateur indiqué par le panneau. La saisie du code et la confirmation d’armement ou de désarmement sont des événements distincts.
+- La mention `user: None` disparaît des lignes de commande PRT3. Le format des messages MQTT reste inchangé.
+- Les réglages existants sont conservés. Si le nom est indisponible, PAI affiche le numéro d’utilisateur fourni par le panneau. Masquer les noms avant de partager un journal.
+
 # 3.8.1-beta.11
 
 - L’option [Demander le code dans Home Assistant](DOCS.md#saisie-du-code-dans-home-assistant) est désactivée par défaut. Une fois activée, chaque armement ou désarmement nécessite un code. Le panneau Paradox le valide.
