@@ -6,7 +6,9 @@ Cette branche contient une application expérimentale pour Home Assistant OS. Au
 
 L’application utilise le [fork de PAI](https://github.com/Ezrian/pai/tree/enhanced) basé sur la version 3.8.1. Elle relie un module PRT3 ASCII à MQTT à 9 600, 19 200 ou 57 600 bauds.
 
-La [bêta 13](pai_enhanced/CHANGELOG.md) permet de [choisir une classe par numéro](pai_enhanced/DOCS.md#classes-des-capteurs-par-zone) et de vérifier les changements de nom du panneau. **Lire la [procédure de migration MQTT](pai_enhanced/DOCS.md#migration-mqtt-des-zones) avant la mise à jour.** Les identifiants des zones changent une fois.
+La [bêta 14](pai_enhanced/CHANGELOG.md) réorganise le formulaire et complète les libellés en français et en anglais. Après les paramètres MQTT, le bloc repliable **Filtres des zones et des partitions** précède les [menus de classe par zone](pai_enhanced/DOCS.md#classes-des-capteurs-par-zone).
+
+Depuis la bêta 13, les réglages et les identifiants MQTT restent inchangés. **Depuis la bêta 12 ou une version antérieure**, lire la [procédure de migration MQTT](pai_enhanced/DOCS.md#migration-mqtt-des-zones) avant la mise à jour.
 
 Si le dépôt bêta est déjà installé, rechercher les mises à jour dans Home Assistant. Pour un premier essai, [ajouter le dépôt bêta](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FEzrian%2Fha-addons%23beta) ou saisir `https://github.com/Ezrian/ha-addons#beta` dans le magasin des applications.
 

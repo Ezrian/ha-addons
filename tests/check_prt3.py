@@ -125,15 +125,38 @@ def check_code_entry(path, options, factory):
     print("PRT3 previous options, code entry and return to saved-code mode OK")
 
 
+def check_option_labels(schema, translations, path):
+    """Catch settings that would fall back to a raw key in the native form."""
+    assert translations.keys() == schema.keys(), (path, translations.keys() ^ schema.keys())
+    for key, field in schema.items():
+        label = translations[key]["name"].strip()
+        assert label and label != key, f"{path}.{key}"
+        if isinstance(field, dict):
+            check_option_labels(field, translations[key]["fields"], f"{path}.{key}")
+
+
 def check():
     root = Path(__file__).resolve().parents[1] / "pai_enhanced"
     app = json.loads((root / "config.json").read_text(encoding="utf-8"))
     options = app["options"]
     assert os.environ["PAI_ENHANCED_VERSION"] == app["version"]
     assert "PRT3_ZONE_CLASSES" not in options
-    numbered = {f"PRT3_ZONE_{n:03d}_{field}" for n in range(1, 193) for field in ("CLASS", "REVIEW")}
-    assert options.keys().isdisjoint(numbered)
-    assert options.keys() | numbered == app["schema"].keys()
+    # Home Assistant renders fields in schema order. LIMITS is the expandable
+    # separator. Zone menus must remain at the root for optional field filtering.
+    fixed = [
+        "CONNECTION_TYPE", "LOGGING_LEVEL_CONSOLE",
+        "PRT3_SERIAL_PORT", "PRT3_SERIAL_BAUD", "PRT3_COMM_TIMEOUT",
+        "PRT3_MAX_AREAS", "PRT3_MAX_ZONES", "PRT3_MAX_USERS",
+        "PRT3_PROMPT_FOR_CODE", "PRT3_USER_CODE", "PRT3_EXIT_DELAY", "PRT3_COMMAND_TIMEOUT_MS",
+        "MQTT_ENABLE", "MQTT_HOST", "MQTT_PORT", "MQTT_USERNAME", "MQTT_PASSWORD",
+        "MQTT_BASE_TOPIC", "MQTT_HOMEASSISTANT_AUTODISCOVERY_ENABLE",
+        "LIMITS",
+    ]
+    numbered = [f"PRT3_ZONE_{n:03d}_{field}" for n in range(1, 193) for field in ("CLASS", "REVIEW")]
+    assert list(options) == fixed
+    assert list(app["schema"]) == fixed + numbered
+    assert app["schema"]["LIMITS"] == {"zone": "str?", "partition": "str?"}
+    assert options["LIMITS"] == {"zone": "auto", "partition": "auto"}
     assert options.keys() <= Config.DEFAULTS.keys()
     assert app["schema"]["PRT3_SERIAL_BAUD"] == "int(9600,57600)"
     assert options["PRT3_SERIAL_BAUD"] == 57600
@@ -154,6 +177,10 @@ def check():
     assert options["LOGGING_LEVEL_CONSOLE"] == "INFO"
     assert app["schema"]["LOGGING_LEVEL_CONSOLE"] == "list(DEBUG|INFO|WARNING|ERROR)"
     english = json.loads((root / "translations/en.json").read_text(encoding="utf-8"))
+    check_option_labels(app["schema"], french["configuration"], "fr")
+    check_option_labels(app["schema"], english["configuration"], "en")
+    assert french["configuration"]["LIMITS"]["name"] == "Filtres des zones et des partitions"
+    assert english["configuration"]["LIMITS"]["name"] == "Zone and partition filters"
     for number in range(1, 193):
         prefix = f"PRT3_ZONE_{number:03d}_"
         assert app["schema"][prefix + "CLASS"] == "list(" + "|".join(PRT3_DEVICE_CLASSES) + ")?"
