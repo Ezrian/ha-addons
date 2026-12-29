@@ -72,8 +72,11 @@ def check():
     assert options["PRT3_SERIAL_BAUD"] == 57600
     assert options["PRT3_EXIT_DELAY"] == 120
     assert app["schema"]["PRT3_EXIT_DELAY"] == "int(0,999)"
+    assert options["PRT3_COMMAND_TIMEOUT_MS"] == 2000
+    assert app["schema"]["PRT3_COMMAND_TIMEOUT_MS"] == "int(1,30000)"
     french = json.loads((root / "translations/fr.json").read_text(encoding="utf-8"))
     assert french["configuration"]["PRT3_EXIT_DELAY"]["name"] == "Délai de sortie (secondes)"
+    assert french["configuration"]["PRT3_COMMAND_TIMEOUT_MS"]["name"].endswith("(ms)")
     assert options["CONNECTION_TYPE"] == "PRT3"
     assert options["LOGGING_LEVEL_CONSOLE"] == "INFO"
     assert app["schema"]["LOGGING_LEVEL_CONSOLE"] == "list(DEBUG|INFO|WARNING|ERROR)"
@@ -92,11 +95,13 @@ def check():
     with TemporaryDirectory() as folder:
         path = Path(folder) / "options.json"
         previous = options.copy()
+        del previous["PRT3_COMMAND_TIMEOUT_MS"]
         del previous["PRT3_EXIT_DELAY"]
         path.write_text(json.dumps(previous))
         beta7 = Config()
         beta7.load(str(path))
         assert beta7.PRT3_EXIT_DELAY == 120
+        assert beta7.PRT3_COMMAND_TIMEOUT_MS == 2000
         del previous["LOGGING_LEVEL_CONSOLE"]
         path.write_text(json.dumps(previous))
         old_config = Config()
@@ -117,9 +122,12 @@ def check():
             assert not core.cfg.IP_INTERFACE_ENABLE
             print(f"PRT3 OK at {baud} baud")
         groups = [{"zones": "2,4-6", "device_class": "door"}]
-        path.write_text(json.dumps(dict(options, PRT3_ZONE_CLASSES=groups, PRT3_EXIT_DELAY=45)))
+        path.write_text(json.dumps(dict(
+            options, PRT3_ZONE_CLASSES=groups, PRT3_EXIT_DELAY=45, PRT3_COMMAND_TIMEOUT_MS=1750
+        )))
         core.cfg.load(str(path))
         assert core.cfg.PRT3_EXIT_DELAY == 45
+        assert core.cfg.PRT3_COMMAND_TIMEOUT_MS == 1750
         check_partition_states()
         panel = DetectedPanel(None, "PRT3", "N/A", "test")
         factory = MQTTAutodiscoveryEntityFactory("test/availability", Device(panel))
