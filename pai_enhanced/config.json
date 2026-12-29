@@ -1,7 +1,7 @@
 {
   "name": "Paradox Alarm Interface Enhanced",
   "slug": "pai_enhanced",
-  "version": "3.8.1-beta.13",
+  "version": "3.8.1-beta.14",
   "description": "Pont MQTT pour le module Paradox PRT3 en mode ASCII.",
   "url": "https://github.com/Ezrian/ha-addons/tree/beta/pai_enhanced",
   "arch": [
@@ -20,43 +20,39 @@
     "LOGGING_LEVEL_CONSOLE": "INFO",
     "PRT3_SERIAL_PORT": "/dev/ttyUSB0",
     "PRT3_SERIAL_BAUD": 57600,
+    "PRT3_COMM_TIMEOUT": 10,
     "PRT3_MAX_AREAS": 1,
-    "PRT3_EXIT_DELAY": 120,
-    "PRT3_COMMAND_TIMEOUT_MS": 2000,
     "PRT3_MAX_ZONES": 96,
     "PRT3_MAX_USERS": 0,
-    "PRT3_COMM_TIMEOUT": 10,
     "PRT3_PROMPT_FOR_CODE": false,
     "PRT3_USER_CODE": "",
-    "LIMITS": {
-      "zone": "auto",
-      "partition": "auto"
-    },
+    "PRT3_EXIT_DELAY": 120,
+    "PRT3_COMMAND_TIMEOUT_MS": 2000,
     "MQTT_ENABLE": true,
     "MQTT_HOST": "core-mosquitto",
     "MQTT_PORT": 1883,
     "MQTT_USERNAME": "",
     "MQTT_PASSWORD": "",
     "MQTT_BASE_TOPIC": "pai_enhanced",
-    "MQTT_HOMEASSISTANT_AUTODISCOVERY_ENABLE": true
+    "MQTT_HOMEASSISTANT_AUTODISCOVERY_ENABLE": true,
+    "LIMITS": {
+      "zone": "auto",
+      "partition": "auto"
+    }
   },
   "schema": {
     "CONNECTION_TYPE": "list(PRT3)",
     "LOGGING_LEVEL_CONSOLE": "list(DEBUG|INFO|WARNING|ERROR)",
     "PRT3_SERIAL_PORT": "str",
     "PRT3_SERIAL_BAUD": "int(9600,57600)",
+    "PRT3_COMM_TIMEOUT": "int(1,60)",
     "PRT3_MAX_AREAS": "int(1,8)",
-    "PRT3_EXIT_DELAY": "int(0,999)",
-    "PRT3_COMMAND_TIMEOUT_MS": "int(1,30000)",
     "PRT3_MAX_ZONES": "int(0,192)",
     "PRT3_MAX_USERS": "int(0,999)",
-    "PRT3_COMM_TIMEOUT": "int(1,60)",
     "PRT3_PROMPT_FOR_CODE": "bool",
     "PRT3_USER_CODE": "password(0,6)?",
-    "LIMITS": {
-      "zone": "str?",
-      "partition": "str?"
-    },
+    "PRT3_EXIT_DELAY": "int(0,999)",
+    "PRT3_COMMAND_TIMEOUT_MS": "int(1,30000)",
     "MQTT_ENABLE": "bool",
     "MQTT_HOST": "str",
     "MQTT_PORT": "port",
@@ -64,6 +60,10 @@
     "MQTT_PASSWORD": "password",
     "MQTT_BASE_TOPIC": "str",
     "MQTT_HOMEASSISTANT_AUTODISCOVERY_ENABLE": "bool",
+    "LIMITS": {
+      "zone": "str?",
+      "partition": "str?"
+    },
     "PRT3_ZONE_001_CLASS": "list(motion|door|window|opening|problem|safety|moisture|smoke|carbon_monoxide|heat)?",
     "PRT3_ZONE_001_REVIEW": "list(À vérifier|Vérifiée)?",
     "PRT3_ZONE_002_CLASS": "list(motion|door|window|opening|problem|safety|moisture|smoke|carbon_monoxide|heat)?",

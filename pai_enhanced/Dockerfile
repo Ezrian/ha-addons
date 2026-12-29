@@ -18,6 +18,6 @@ RUN /opt/pai/bin/python -m pytest -q --tb=short
 FROM base AS runtime
 COPY --from=build /opt/pai /opt/pai
 ENV PAI_CONFIG_FILE=/data/options.json
-ENV PAI_ENHANCED_VERSION=3.8.1-beta.13
+ENV PAI_ENHANCED_VERSION=3.8.1-beta.14
 ENV PAI_ZONE_DATA_DIR=/data
 CMD ["/opt/pai/bin/pai-service"]

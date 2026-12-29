@@ -1,3 +1,10 @@
+# 3.8.1-beta.14
+
+- Dans **Configuration**, les réglages de connexion et du PRT3 précèdent la saisie du code, le délai de sortie, le délai de confirmation des commandes et les paramètres MQTT.
+- Le bloc repliable **Filtres des zones et des partitions** sépare les paramètres MQTT des [classes des capteurs](DOCS.md#classes-des-capteurs-par-zone). Les menus de classe restent visibles quand le bloc est fermé. Seules les zones sélectionnées et les vérifications actives apparaissent par défaut.
+- Tous les réglages du formulaire ont un libellé en français et en anglais, y compris les deux filtres. Les valeurs de classe comme `motion` et `door` restent celles de Home Assistant.
+- **Depuis la bêta 13**, aucune migration. Les options enregistrées, les appareils, les identifiants et les sujets MQTT sont conservés. Depuis la bêta 12 ou une version antérieure, suivre la [procédure de migration](DOCS.md#migration-mqtt-des-zones).
+
 # 3.8.1-beta.13
 
 - **Migration MQTT des zones requise.** Avant de démarrer, suivre la [procédure de migration](DOCS.md#migration-mqtt-des-zones). Les identifiants des appareils, les entités et les sujets des zones PRT3 passent à une numérotation fixe. Vérifier les automatisations, pièces, noms personnalisés et tableaux de bord. La continuité de l’historique à cette mise à jour dépend de Home Assistant.

@@ -7,11 +7,12 @@ Version expérimentale réservée aux essais du PRT3 ASCII. La validation sur ma
 ## Préparer un essai
 
 1. Vérifier que le PRT3 est présenté à Home Assistant OS. Une seule application peut utiliser le port série à la fois. Arrêter le pont précédent avant de transférer le périphérique.
-2. Régler `PRT3_SERIAL_PORT` sur le chemin indiqué par Home Assistant. Préférer un chemin stable sous `/dev/serial/by-id/` s’il est disponible.
-3. Saisir le débit actuel dans `PRT3_SERIAL_BAUD`. L’application propose `57600` par défaut. PAI accepte aussi `9600` et `19200`. Le formulaire accepte un intervalle, puis PAI vérifie la valeur exacte au démarrage.
-4. Régler les limites de lecture. `PRT3_MAX_ZONES` correspond au numéro le plus élevé. `LIMITS.zone` permet de filtrer des numéros ou des plages séparés par des virgules.
+2. Régler **Port série du PRT3** (`PRT3_SERIAL_PORT`) sur le chemin indiqué par Home Assistant. Préférer un chemin stable sous `/dev/serial/by-id/` s’il est disponible.
+3. Saisir le débit actuel dans **Débit du PRT3 (bauds)** (`PRT3_SERIAL_BAUD`). L’application propose `57600` par défaut. PAI accepte aussi `9600` et `19200`. Le formulaire accepte un intervalle, puis PAI vérifie la valeur exacte au démarrage.
+4. Régler **Dernier numéro de zone à interroger** (`PRT3_MAX_ZONES`), puis vérifier les options de saisie du code et les délais d’armement.
 5. Renseigner les identifiants du courtier MQTT dans les options. Réserver le préfixe MQTT à cette instance. Restreindre l’accès aux commandes aux clients autorisés.
-6. Démarrer manuellement et vérifier le débit indiqué dans le journal. Comparer les états reçus aux indications du clavier avant d’activer des automatisations.
+6. Après les paramètres MQTT, ouvrir **Filtres des zones et des partitions** (`LIMITS`). Le champ **Zones à interroger** (`LIMITS.zone`) accepte `auto` ou des numéros et des plages séparés par des virgules. Le champ **Partitions à surveiller** (`LIMITS.partition`) permet de sélectionner les partitions.
+7. Enregistrer, démarrer manuellement et vérifier le débit indiqué dans le journal. Comparer les états reçus aux indications du clavier avant d’activer des automatisations.
 
 ## Saisie du code dans Home Assistant
 
@@ -74,7 +75,7 @@ Ce délai s’applique avec ou sans saisie du code dans Home Assistant. PAI cess
 
 ## Vérifier la communication du PRT3
 
-Vérifier la ligne `PAI Enhanced 3.8.1-beta.13` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
+Vérifier la ligne `PAI Enhanced 3.8.1-beta.14` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
 
 Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT → PRT3**. La version logicielle « PAI Enhanced » identifie le connecteur. Le micrologiciel du module reste inconnu. La section **Diagnostic** contient neuf entités après synchronisation.
 
@@ -96,12 +97,12 @@ Pour suivre la communication, vérifier que **Last communication** avance. Un é
 
 ## Niveau de journalisation
 
-Dans **Configuration**, régler `LOGGING_LEVEL_CONSOLE` puis enregistrer et redémarrer l’application. Garder `INFO` pour voir le démarrage et les événements. Choisir `WARNING` pour voir les avertissements et les erreurs ou `ERROR` pour ne garder que les erreurs. Réserver `DEBUG` aux diagnostics ponctuels. Les journaux détaillés peuvent contenir des données privées. Un arrêt demandé est signalé au niveau `INFO`, une perte série imprévue au niveau `ERROR`.
+Dans **Configuration**, régler **Niveau de journalisation** (`LOGGING_LEVEL_CONSOLE`) puis enregistrer et redémarrer l’application. Garder `INFO` pour voir le démarrage et les événements. Choisir `WARNING` pour voir les avertissements et les erreurs ou `ERROR` pour ne garder que les erreurs. Réserver `DEBUG` aux diagnostics ponctuels. Les journaux détaillés peuvent contenir des données privées. Un arrêt demandé est signalé au niveau `INFO`, une perte série imprévue au niveau `ERROR`.
 
 ## Classes des capteurs par zone
 
 1. Démarrer l’application et attendre la fin des lectures du panneau. Rouvrir **PAI Enhanced → Configuration** si la page était déjà ouverte.
-2. En bas du formulaire, choisir la classe dans **Zone 017 · Classe du capteur**, par exemple `window` pour une fenêtre. Le numéro est fixe. Pour personnaliser le nom, ouvrir la fiche de l’appareil MQTT dans Home Assistant.
+2. Juste sous **Filtres des zones et des partitions**, choisir la classe dans **Zone 017 · Classe du capteur**, par exemple `window` pour une fenêtre. Les menus restent accessibles quand les filtres sont repliés. Le numéro est fixe. Pour personnaliser le nom, ouvrir la fiche de l’appareil MQTT dans Home Assistant.
 3. Modifier les autres zones, enregistrer, puis redémarrer **PAI Enhanced** une fois. La classe publiée change à ce démarrage. Home Assistant peut rester en marche.
 
 | Classe | Usage | Classe | Usage |
@@ -141,13 +142,32 @@ Une seule notification regroupe les zones actives pour ce capteur. Elle se met �
 
 ## Migration MQTT des zones
 
+Cette procédure concerne les mises à jour depuis la bêta 12 ou une version antérieure. Le passage de la bêta 13 à la bêta 14 conserve les appareils et les entités existants.
+
 **Avant la mise à jour**, sauvegarder Home Assistant, les données de l’application et la configuration du courtier. Relever les numéros, les deux entités par zone, les noms personnalisés, les pièces et les références dans les automatisations, tableaux de bord et abonnements MQTT. Désactiver temporairement les règles qui pourraient agir sur le mauvais capteur.
 
-1. Arrêter l’ancienne version. Garder le même chemin série et le même préfixe MQTT. Démarrer la bêta 13 avant de réenregistrer le formulaire. PAI convertit les anciens groupes `PRT3_ZONE_CLASSES` encore enregistrés dans le Supervisor. Par exemple, `2,4-6` avec `door` affecte cette classe à 002, 004, 005 et 006, y compris les numéros masqués. Vérifier les classes après cette première lecture. Le Supervisor peut signaler l’ancienne clé jusqu’à sa conversion.
+1. Arrêter l’ancienne version. Garder le même chemin série et le même préfixe MQTT. Démarrer la nouvelle version avant de réenregistrer le formulaire. PAI convertit les anciens groupes `PRT3_ZONE_CLASSES` encore enregistrés dans le Supervisor. Par exemple, `2,4-6` avec `door` affecte cette classe à 002, 004, 005 et 006, y compris les numéros masqués. Vérifier les classes après cette première lecture. Le Supervisor peut signaler l’ancienne clé jusqu’à sa conversion.
 2. Retrouver les appareils à partir de **Zone (017)** et du panneau associé. Vérifier individuellement les deux états. Les identifiants MQTT deviennent `Paradox_<centrale>_prt3_zone_017` et `paradox_<centrale>_prt3_zone_017_open` ou `…_tamper`. Les sujets deviennent `<MQTT_BASE_TOPIC>/states/prt3/zones/017/open` et `…/017/tamper`. Le segment `prt3` évite de confondre une ancienne zone nommée « 017 » avec l’entrée 017.
 3. Remapper les références et rétablir les pièces et les noms personnalisés au besoin. L’historique peut être interrompu à cette migration. Les renommages suivants conservent l’identité du numéro sur la même centrale.
-4. Repérer les [anciennes découvertes conservées](https://www.home-assistant.io/integrations/mqtt/#using-retained-config-messages) sur le courtier. Comparer leur `unique_id` et leur `state_topic` au relevé initial. Pour chaque ancienne entrée confirmée, publier un message vide avec conservation sur son sujet exact `homeassistant/binary_sensor/<centrale>/zone_<ancienne_clé>_<propriété>/config`. Préserver les nouvelles entrées `prt3_zone_…` et les autres appareils. PAI ne supprime rien automatiquement du courtier.
+4. [Retirer les anciens appareils MQTT](#retirer-les-anciens-appareils-mqtt) une fois les correspondances vérifiées. PAI conserve les anciennes découvertes sur le courtier pour permettre cette vérification.
 5. Redémarrer PAI, contrôler les états et les références, puis réactiver les règles vérifiées. En cas de retour à la version antérieure, restaurer la sauvegarde et les anciens réglages.
+
+### Retirer les anciens appareils MQTT
+
+Dans **Paramètres → Appareils et services → Appareils**, ouvrir les deux fiches d’une même zone et choisir **MQTT Info**. Pour le contact puis l’autoprotection, comparer les sujets sous **Subscribed topics** ou le champ `state_topic` dans **Payload**. Le nom, le numéro de modèle et les suffixes comme `_2` ne suffisent pas à identifier la version.
+
+| Exemple pour le contact de la zone 017 | Ancienne fiche | Fiche à conserver depuis la bêta 13 |
+| --- | --- | --- |
+| Sujet d’état | `pai_enhanced/states/zones/Porte_avant/open` | `pai_enhanced/states/prt3/zones/017/open` |
+| Fin du sujet de découverte | `/zone_porte_avant_open/config` | `/prt3_zone_017_open/config` |
+
+Le préfixe et l’ancienne clé dépendent de l’installation. Vérifier que le contact de la nouvelle fiche réagit au bon détecteur. Si les deux fiches utilisent des sujets numériques sous `states/prt3/zones/`, suspendre le nettoyage et vérifier les instances, les préfixes et les chemins série.
+
+Après sauvegarde et vérification des références, relever les identifiants des anciennes entités et les sujets de découverte exacts. Sur **l’ancienne fiche de zone**, choisir **⋮ → Supprimer**. Garder le PRT3 et l’intégration MQTT. Commencer par une seule paire et vérifier que la nouvelle zone fonctionne toujours.
+
+Si un doublon revient, vérifier que l’ancienne instance est arrêtée. Dans la configuration de l’intégration MQTT, [publier un message vide avec conservation](https://www.home-assistant.io/actions/mqtt.publish/) sur chaque ancien sujet de découverte confirmé, pour `open` puis `tamper`. Recopier le sujet complet depuis **MQTT discovery data → Topic**. Un message vide contient zéro octet. Ne publier ni espace ni guillemets. Ne jamais effacer une branche entière de découverte.
+
+Les anciens états conservés sur le courtier sont distincts des découvertes. Pour les effacer, écouter `pai_enhanced/states/zones/#` avec le préfixe de l’installation et traiter chaque ancien sujet exact de la même manière, après avoir vérifié qu’aucun autre client ne l’utilise. Le caractère `#` sert uniquement à l’écoute. Pour supprimer aussi l’historique, [Recorder permet une purge ciblée](https://www.home-assistant.io/actions/recorder.purge_entities/). Cette action est irréversible. Utiliser uniquement les anciens identifiants d’entité qui n’ont pas été réattribués. Les sauvegardes existantes restent intactes.
 
 ## Numéro de zone et nom de l’appareil
 

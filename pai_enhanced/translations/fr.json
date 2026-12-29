@@ -1,5 +1,8 @@
 {
   "configuration": {
+    "CONNECTION_TYPE": {
+      "name": "Type de connexion au panneau"
+    },
     "LOGGING_LEVEL_CONSOLE": {
       "name": "Niveau de journalisation",
       "description": "INFO par défaut. DEBUG ajoute des détails pour le dépannage. WARNING conserve les avertissements et les erreurs. ERROR conserve les erreurs. Redémarrer après modification."
@@ -9,8 +12,32 @@
       "description": "Vérifier le chemin dans le matériel de Home Assistant. Préférer /dev/serial/by-id/ si disponible."
     },
     "PRT3_SERIAL_BAUD": {
-      "name": "Débit du PRT3 en bauds",
-      "description": "Saisir 9600, 19200 ou 57600 selon le module. PAI refuse les valeurs intermédiaires."
+      "name": "Débit du PRT3 (bauds)",
+      "description": "Saisir 9600, 19200 ou 57600 selon le réglage du module."
+    },
+    "PRT3_COMM_TIMEOUT": {
+      "name": "Délai de connexion au PRT3 (secondes)",
+      "description": "Durée d’attente d’une première réponse du module à la connexion. La valeur par défaut est de 10 secondes."
+    },
+    "PRT3_MAX_AREAS": {
+      "name": "Dernier numéro de partition à interroger",
+      "description": "Indiquer le numéro de partition le plus élevé, de 1 à 8."
+    },
+    "PRT3_MAX_ZONES": {
+      "name": "Dernier numéro de zone à interroger",
+      "description": "Les menus de classe apparaissent en bas du formulaire selon cette limite et le filtre « Zones à interroger ». Enregistrer et redémarrer PAI Enhanced pour actualiser la liste."
+    },
+    "PRT3_MAX_USERS": {
+      "name": "Dernier numéro d’utilisateur à lire",
+      "description": "PAI lit les noms du panneau jusqu’à ce numéro et les affiche dans le journal. La valeur 0 désactive la lecture des noms. Enregistrer et redémarrer après modification."
+    },
+    "PRT3_PROMPT_FOR_CODE": {
+      "name": "Demander le code dans Home Assistant",
+      "description": "À chaque armement et désarmement, le panneau vérifie le code saisi. Le code enregistré est ignoré et l’armement rapide est désactivé dans PAI. Le code passe par MQTT, sans chiffrement par défaut. Enregistrer puis redémarrer l’application."
+    },
+    "PRT3_USER_CODE": {
+      "name": "Code utilisateur du panneau",
+      "description": "Si la saisie dans Home Assistant est désactivée, ce code permet d’armer et de désarmer. Sans code enregistré, seul l’armement rapide est possible si le panneau l’autorise. Vider ce champ pour ne plus conserver de code dans les options."
     },
     "PRT3_EXIT_DELAY": {
       "name": "Délai de sortie (secondes)",
@@ -20,21 +47,43 @@
       "name": "Délai de confirmation des commandes (ms)",
       "description": "Temps maximal pour recevoir la réponse à une commande d’armement ou de désarmement. Par défaut, 2 000 ms (2 secondes). Sans réponse, PAI indique que la commande reste non confirmée et vérifie l’état du panneau sans renvoyer la commande. Ce réglage est indépendant du délai de sortie."
     },
-    "PRT3_PROMPT_FOR_CODE": {
-      "name": "Demander le code dans Home Assistant",
-      "description": "À chaque armement et désarmement, le panneau vérifie le code saisi. Le code enregistré est ignoré et l’armement rapide est désactivé dans PAI. Le code passe par MQTT, sans chiffrement par défaut. Enregistrer puis redémarrer l’application."
+    "MQTT_ENABLE": {
+      "name": "Activer les échanges MQTT",
+      "description": "Publier les états du panneau et recevoir les commandes par MQTT."
     },
-    "PRT3_MAX_USERS": {
-      "name": "Dernier numéro d’utilisateur à lire",
-      "description": "PAI lit les noms du panneau jusqu’à ce numéro et les affiche dans le journal. La valeur 0 désactive la lecture des noms. Enregistrer et redémarrer après modification."
+    "MQTT_HOST": {
+      "name": "Adresse du courtier MQTT",
+      "description": "Saisir le nom d’hôte ou l’adresse IP du courtier, par exemple core-mosquitto."
     },
-    "PRT3_USER_CODE": {
-      "name": "Code utilisateur du panneau",
-      "description": "Si la saisie dans Home Assistant est désactivée, ce code permet d’armer et de désarmer. Sans code enregistré, seul l’armement rapide est possible si le panneau l’autorise. Vider ce champ pour ne plus conserver de code dans les options."
+    "MQTT_PORT": {
+      "name": "Port du courtier MQTT"
     },
-    "PRT3_MAX_ZONES": {
-      "name": "Dernier numéro de zone à interroger",
-      "description": "Les menus de classe apparaissent en bas du formulaire après le démarrage, selon cette limite et LIMITS.zone. Enregistrer et redémarrer PAI Enhanced pour appliquer les changements."
+    "MQTT_USERNAME": {
+      "name": "Nom d’utilisateur MQTT"
+    },
+    "MQTT_PASSWORD": {
+      "name": "Mot de passe MQTT"
+    },
+    "MQTT_BASE_TOPIC": {
+      "name": "Préfixe des sujets MQTT",
+      "description": "Réserver ce préfixe à cette instance de PAI. Le modifier change les sujets utilisés par les abonnements MQTT."
+    },
+    "MQTT_HOMEASSISTANT_AUTODISCOVERY_ENABLE": {
+      "name": "Activer la découverte automatique dans Home Assistant",
+      "description": "Publier la configuration des appareils et des entités par MQTT pour que Home Assistant les détecte."
+    },
+    "LIMITS": {
+      "name": "Filtres des zones et des partitions",
+      "fields": {
+        "zone": {
+          "name": "Zones à interroger",
+          "description": "Saisir auto pour toutes les zones jusqu’au dernier numéro configuré ou une sélection comme 1-3,6. Les zones exclues conservent leur classe et leurs vérifications en attente."
+        },
+        "partition": {
+          "name": "Partitions à surveiller",
+          "description": "Saisir auto pour toutes les partitions configurées ou une sélection comme 1,3."
+        }
+      }
     },
     "PRT3_ZONE_001_CLASS": {
       "name": "Zone 001 · Classe du capteur"

@@ -1,5 +1,90 @@
 {
   "configuration": {
+    "CONNECTION_TYPE": {
+      "name": "Panel connection type"
+    },
+    "LOGGING_LEVEL_CONSOLE": {
+      "name": "Log level",
+      "description": "The default is INFO. Use DEBUG for troubleshooting, WARNING for warnings and errors, or ERROR for errors only. Restart the app after changing this setting."
+    },
+    "PRT3_SERIAL_PORT": {
+      "name": "PRT3 serial port",
+      "description": "Check the device path in Home Assistant’s hardware settings. Use a /dev/serial/by-id/ path when available."
+    },
+    "PRT3_SERIAL_BAUD": {
+      "name": "PRT3 baud rate",
+      "description": "Enter 9600, 19200 or 57600 to match the module."
+    },
+    "PRT3_COMM_TIMEOUT": {
+      "name": "PRT3 connection timeout (seconds)",
+      "description": "How long to wait for the first response from the module when connecting. The default is 10 seconds."
+    },
+    "PRT3_MAX_AREAS": {
+      "name": "Highest partition number to poll",
+      "description": "Enter the highest partition number, from 1 to 8."
+    },
+    "PRT3_MAX_ZONES": {
+      "name": "Highest zone number to poll",
+      "description": "This limit and the Zones to poll filter determine which sensor class menus appear at the bottom of the form. Save and restart PAI Enhanced to refresh the list."
+    },
+    "PRT3_MAX_USERS": {
+      "name": "Highest user number to read",
+      "description": "PAI reads panel user names up to this number and displays them in the log. Set to 0 to skip reading names. Save and restart the app after making changes."
+    },
+    "PRT3_PROMPT_FOR_CODE": {
+      "name": "Prompt for a code in Home Assistant",
+      "description": "The panel checks the code each time you arm or disarm. PAI ignores the saved code and disables quick arming. MQTT carries the code without encryption by default. Save and restart the app."
+    },
+    "PRT3_USER_CODE": {
+      "name": "Panel user code",
+      "description": "PAI uses this code to arm and disarm when prompting in Home Assistant is off. Without a saved code, only quick arming is available if the panel allows it. Clear this field to remove the stored code."
+    },
+    "PRT3_EXIT_DELAY": {
+      "name": "Exit delay (seconds)",
+      "description": "Match the keypad countdown (120 seconds by default). If the PRT3 does not confirm the end of arming, PAI waits this long before relying on a panel reading. Use 0 to accept the first reading. This setting leaves the panel programming unchanged."
+    },
+    "PRT3_COMMAND_TIMEOUT_MS": {
+      "name": "Command confirmation timeout (ms)",
+      "description": "Wait up to 2,000 ms by default for the panel to confirm an arm or disarm command. If the timeout expires, PAI checks the panel state without resending the command. The exit delay is separate."
+    },
+    "MQTT_ENABLE": {
+      "name": "Enable MQTT communication",
+      "description": "Publish panel states and receive commands over MQTT."
+    },
+    "MQTT_HOST": {
+      "name": "MQTT broker address",
+      "description": "Enter the broker’s hostname or IP address, for example core-mosquitto."
+    },
+    "MQTT_PORT": {
+      "name": "MQTT broker port"
+    },
+    "MQTT_USERNAME": {
+      "name": "MQTT username"
+    },
+    "MQTT_PASSWORD": {
+      "name": "MQTT password"
+    },
+    "MQTT_BASE_TOPIC": {
+      "name": "MQTT topic prefix",
+      "description": "Use a unique prefix for this PAI instance. Changing it affects the topics used by MQTT subscribers."
+    },
+    "MQTT_HOMEASSISTANT_AUTODISCOVERY_ENABLE": {
+      "name": "Enable automatic discovery in Home Assistant",
+      "description": "Publish device and entity configurations over MQTT so Home Assistant can discover them."
+    },
+    "LIMITS": {
+      "name": "Zone and partition filters",
+      "fields": {
+        "zone": {
+          "name": "Zones to poll",
+          "description": "Enter auto for all zones up to the configured maximum or a selection such as 1-3,6. Excluded zones retain their class and pending reviews."
+        },
+        "partition": {
+          "name": "Partitions to monitor",
+          "description": "Enter auto for all configured partitions or a selection such as 1,3."
+        }
+      }
+    },
     "PRT3_ZONE_001_CLASS": {
       "name": "Zone 001 · Sensor class"
     },
