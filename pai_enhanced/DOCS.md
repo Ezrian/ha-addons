@@ -11,28 +11,19 @@ Version expérimentale réservée aux essais du PRT3 ASCII. La validation sur ma
 5. Renseigner les identifiants du courtier MQTT dans les options. Réserver le préfixe MQTT à cette instance. Restreindre l’accès aux commandes aux clients autorisés.
 6. Démarrer manuellement et vérifier le débit indiqué dans le journal. Comparer les états reçus aux indications du clavier avant d’activer des automatisations.
 
-## Passer de la bêta 6 à la bêta 7
+## Délai de sortie
 
-Conserver la configuration et les entités MQTT. Vérifier les automatisations qui utilisent `armed_home` ou `armed_away`. Pendant le délai d’entrée, l’état courant devient `pending` (« En attente ») si le PRT3 signale le délai. L’état cible conserve le mode d’armement connu. Une alarme active reste prioritaire.
+Dans **Configuration → Délai de sortie (secondes)**, saisir la durée du décompte du clavier. Pour deux minutes, garder **120**. Enregistrer et redémarrer l’application. Cette valeur s’applique à toutes les partitions. Chaque partition suit son propre décompte. Le réglage ne modifie pas la programmation du panneau.
 
-Après une perte de liaison, PAI attend 5, 5, 8, 16 puis 30 secondes entre les tentatives de reconnexion. Le délai reste à 30 secondes jusqu’à une connexion réussie. L’arrêt de l’application interrompt l’attente. Les commandes d’armement et de désarmement ne sont pas répétées.
+Le [guide ASCII du PRT3](https://paradox.ee/wp-content/uploads/2024/02/ASCII.pdf#page=21) distingue le mode présence (`G064N002`) du début du délai de sortie (`G065N001`). Le module peut déjà indiquer le mode présence pendant le décompte. Il ne transmet pas le temps restant.
 
-## Mise à jour depuis la bêta 5 ou une version antérieure
+Quand PAI reçoit `G065N001`, Home Assistant affiche « Activation ». Une confirmation d’armement ou de désarmement met fin à l’attente. Une alarme active reste prioritaire. Si la confirmation manque, PAI attend la durée configurée puis vérifie l’état du panneau. Sans réponse valide, l’écoulement du temps seul ne suffit pas à afficher « Activée ».
 
-Conserver les options et les entités MQTT. **Connection uptime** garde son identifiant et adopte la classe `timestamp`. Home Assistant reçoit la date et l’heure de la connexion série réussie en UTC. Cette valeur reste fixe jusqu’à la prochaine connexion. L’interface peut l’afficher en temps relatif.
-
-Avant la mise à jour, vérifier les cartes et les automatisations qui lisent des secondes sur cette entité. Pour une condition « connecté depuis au moins cinq minutes », utiliser par exemple ce modèle en remplaçant l’identifiant par celui de l’entité locale.
-
-```jinja
-{% set debut = as_timestamp(states('sensor.prt3_connection_uptime'), none) %}
-{{ debut is not none and as_timestamp(now()) - debut >= 300 }}
-```
-
-Le message JSON sur `<MQTT_BASE_TOPIC>/diagnostics/prt3` conserve le champ numérique `uptime` pour les clients MQTT existants. Home Assistant lit le champ `connected_since`. Les autres champs incluent désormais `recovered_reads`.
+En YAML, `PRT3_EXIT_DELAY` accepte un nombre entier de 0 à 999 secondes. La valeur `0` permet de se fier à la première lecture. Une valeur trop courte peut faire apparaître « Activée » avant la fin du décompte au clavier.
 
 ## Vérifier la communication du PRT3
 
-Vérifier la ligne `PAI Enhanced 3.8.1-beta.7` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
+Vérifier la ligne `PAI Enhanced 3.8.1-beta.8` dans le journal au niveau `INFO`. La version de base de PAI reste 3.8.1. Avec `LIMITS.zone` réglé sur `auto`, PAI interroge toutes les zones jusqu’à `PRT3_MAX_ZONES`. Avec une sélection telle que `'1-3,6'`, il demande les libellés et les états de ces quatre zones seulement. Les numéros du panneau sont conservés.
 
 Dans Home Assistant, ouvrir **Paramètres → Appareils et services → MQTT → PRT3**. La version logicielle « PAI Enhanced » identifie le connecteur. Le micrologiciel du module reste inconnu. La section **Diagnostic** contient huit entités.
 
@@ -73,6 +64,12 @@ Enregistrer puis redémarrer l’application pour republier la découverte MQTT.
 
 Une classe modifie la présentation du contact. PAI peut aussi signaler un contact ouvert en cas de sabotage. Vérifier le comportement du détecteur avant de choisir une classe de sécurité ou de modifier une automatisation. La classe `problem` permet de signaler un problème sans en préciser la cause.
 
+## Numéro de zone et nom de l’appareil
+
+Dans **Paramètres → Appareils et services → MQTT**, ouvrir la fiche d’un appareil de zone. Dans les informations de l’appareil, **Zone (017)** correspond à la zone 17 du panneau. Le numéro conserve ses trois chiffres, même si certaines zones sont exclues des lectures.
+
+PAI publie ce numéro dans le champ MQTT `model_id` lors de la découverte. Le modèle reste `Zone`. Le nom de l’appareil, les identifiants et les sujets MQTT sont conservés. Aucun capteur supplémentaire n’est créé.
+
 ## Noms des entités et autoprotection
 
 Depuis la bêta 4, l’appareil porte le nom de la zone et [Home Assistant nomme les entités selon leur classe](https://www.home-assistant.io/integrations/mqtt/#naming-of-mqtt-entities). Pour une zone de mouvement, la fiche en français présente deux capteurs.
@@ -93,10 +90,10 @@ Pour la mise à jour, conserver les options et les entités MQTT existantes. Un 
 | Délai d’entrée signalé par le PRT3 | `pending` | En attente |
 | Alarme active | `triggered` | Déclenchée |
 
-Le module doit transmettre le début du délai pour que l’état intermédiaire apparaisse. L’application ne calcule pas de compte à rebours. Un simple message « prêt » ne termine pas le délai.
+Le module doit transmettre le début du délai pour que l’état intermédiaire apparaisse. Si l’application démarre en cours de décompte, une lecture seule ne permet pas de le reconstituer. Un simple message « prêt » ne termine pas le délai.
 
 - **À l’entrée**, le signal `G065N002` active `pending`. La partition peut encore se déclarer armée pendant ce délai. Un désarmement au clavier ou une lecture confirmant le désarmement ramène l’état à `disarmed`.
-- **À la sortie**, l’avertissement de retard d’armement `G012N002` laisse l’état inchangé. Si le clavier annule le délai sans signaler l’annulation, une lecture « désarmé » seule ne permet pas de distinguer cette situation d’un délai de sortie encore en cours.
+- **À la sortie**, l’avertissement de retard d’armement `G012N002` laisse l’état inchangé. Si une lecture « armé » est suivie d’une lecture « désarmé », PAI reconnaît l’annulation. Si toutes les lectures indiquent « désarmé » et qu’aucun événement ne confirme l’annulation, PAI attend la fin du délai configuré pour vérifier à nouveau.
 - **Avec plusieurs partitions**, si le PRT3 indique un délai sans préciser la partition concernée (`A255`), PAI demande une nouvelle lecture et évite d’afficher le délai sur toutes les partitions. La lecture peut confirmer le mode d’armement, mais elle ne précise pas le délai.
 
 Lors des essais, comparer le clavier et l’historique Home Assistant pendant les utilisations habituelles. Vérifier aussi le passage du mode présent au mode absent après désarmement. Ne pas provoquer d’alarme pour tester la remontée des états.

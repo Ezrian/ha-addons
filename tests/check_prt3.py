@@ -24,7 +24,9 @@ import paradox.paradox as core
 
 
 def check_partition_states():
-    with patch.object(core.ps, "subscribe"), patch.object(core.ps, "sendEvent"), patch.object(
+    with patch.object(core.time, "monotonic", return_value=0) as clock, patch.object(
+        core.ps, "subscribe"
+    ), patch.object(core.ps, "sendEvent"), patch.object(
         core.ps, "sendChange"
     ):
         alarm = core.Paradox()
@@ -38,6 +40,10 @@ def check_partition_states():
             ("G065N002A001", "pending"),
             ("RA001AOOOOOO", "pending"),
             ("RA001DOOOOOO", "disarmed"),
+            ("G064N002A001", "disarmed"),
+            ("G065N000A015", "disarmed"),
+            ("G065N001A001", "arming"),
+            ("RA001SOOOOOO", "arming"),
         ):
             message = parse_line(line)
             if line.startswith("RA"):
@@ -45,6 +51,12 @@ def check_partition_states():
             else:
                 alarm.handle_prt3_event_message(message)
             assert partitions[1]["current_state"] == expected, line
+        assert partitions[1]["target_state"] == "armed_home"
+        for elapsed, expected in ((10, "arming"), (44, "arming"), (45, "armed_home")):
+            clock.return_value = elapsed
+            reply = parse_line("RA001SOOOOOO")
+            alarm._on_status_update(convert_raw_status(build_flat_status([reply], [])))
+            assert partitions[1]["current_state"] == expected, elapsed
     assert RECONNECT_DELAYS == (5, 5, 8, 16, 30)
     print("PRT3 partition states and reconnect delays OK")
 
@@ -58,6 +70,10 @@ def check():
     assert options.keys() <= Config.DEFAULTS.keys()
     assert app["schema"]["PRT3_SERIAL_BAUD"] == "int(9600,57600)"
     assert options["PRT3_SERIAL_BAUD"] == 57600
+    assert options["PRT3_EXIT_DELAY"] == 120
+    assert app["schema"]["PRT3_EXIT_DELAY"] == "int(0,999)"
+    french = json.loads((root / "translations/fr.json").read_text(encoding="utf-8"))
+    assert french["configuration"]["PRT3_EXIT_DELAY"]["name"] == "Délai de sortie (secondes)"
     assert options["CONNECTION_TYPE"] == "PRT3"
     assert options["LOGGING_LEVEL_CONSOLE"] == "INFO"
     assert app["schema"]["LOGGING_LEVEL_CONSOLE"] == "list(DEBUG|INFO|WARNING|ERROR)"
@@ -70,11 +86,17 @@ def check():
     # Verify the installed wheel includes the state fixes alongside 57600 baud.
     assert partition_status_from_area(parse_line("RA001AOOOOAO"))["audible_alarm"]
     assert parse_line("\x00\x00RA001DOOOOOO") == parse_line("RA001DOOOOOO")
-    assert PRT3Event.from_prt3(parse_line("G064N000A001")).change["exit_delay"] is False
+    mode = PRT3Event.from_prt3(parse_line("G064N002A001")).change
+    assert mode["arm_stay"] and "exit_delay" not in mode and "arm" not in mode
     assert PRT3Event.from_prt3(parse_line("G014N001A001")).change["arm_stay"] is False
     with TemporaryDirectory() as folder:
         path = Path(folder) / "options.json"
         previous = options.copy()
+        del previous["PRT3_EXIT_DELAY"]
+        path.write_text(json.dumps(previous))
+        beta7 = Config()
+        beta7.load(str(path))
+        assert beta7.PRT3_EXIT_DELAY == 120
         del previous["LOGGING_LEVEL_CONSOLE"]
         path.write_text(json.dumps(previous))
         old_config = Config()
@@ -95,8 +117,9 @@ def check():
             assert not core.cfg.IP_INTERFACE_ENABLE
             print(f"PRT3 OK at {baud} baud")
         groups = [{"zones": "2,4-6", "device_class": "door"}]
-        path.write_text(json.dumps(dict(options, PRT3_ZONE_CLASSES=groups)))
+        path.write_text(json.dumps(dict(options, PRT3_ZONE_CLASSES=groups, PRT3_EXIT_DELAY=45)))
         core.cfg.load(str(path))
+        assert core.cfg.PRT3_EXIT_DELAY == 45
         check_partition_states()
         panel = DetectedPanel(None, "PRT3", "N/A", "test")
         factory = MQTTAutodiscoveryEntityFactory("test/availability", Device(panel))
@@ -105,7 +128,7 @@ def check():
         assert status["device"].serialize()["sw_version"] == f"PAI Enhanced {app['version']}"
         assert status["unique_id"] == "paradox_test_pai_status"
         assert "availability_topic" not in status
-        for number, expected in ((2, "door"), (3, "motion"), (6, "door")):
+        for number, expected in ((2, "door"), (3, "motion"), (6, "door"), (17, "motion")):
             zone = {"id": number, "key": f"zone_{number}", "label": f"Zone {number}"}
             contact = factory.make_zone_status_binary_sensor(zone, "open").serialize()
             tamper = factory.make_zone_status_binary_sensor(zone, "tamper").serialize()
@@ -114,6 +137,9 @@ def check():
             for prop, payload in (("open", contact), ("tamper", tamper)):
                 assert "name" not in payload
                 assert payload["device"]["name"] == f"Zone {number}"
+                assert payload["device"]["model"] == "Zone"
+                assert payload["device"]["model_id"] == f"{number:03d}"
+                assert payload["device"]["identifiers"] == [f"Paradox_test_zone_zone_{number}"]
                 assert payload["unique_id"] == f"paradox_test_zone_zone_{number}_{prop}"
                 assert payload["state_topic"] == f"{options['MQTT_BASE_TOPIC']}/states/zones/zone_{number}/{prop}"
                 assert (payload["payload_on"], payload["payload_off"]) == ("True", "False")

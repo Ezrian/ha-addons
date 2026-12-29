@@ -1,3 +1,9 @@
+# 3.8.1-beta.8
+
+- Le mode présence peut être annoncé dès le début de l’armement. Home Assistant conserve « Activation » pendant le délai de sortie, y compris lors des lectures périodiques du panneau.
+- Le réglage [Délai de sortie (secondes)](DOCS.md#délai-de-sortie) vaut 120 par défaut. Si la confirmation d’armement manque, PAI vérifie l’état du panneau à la fin du délai. Les options existantes et les identifiants MQTT sont conservés.
+- La fiche de chaque appareil de zone indique son numéro sur trois chiffres, par exemple « Zone (017) ». Les noms restent inchangés et aucune entité supplémentaire n’est créée.
+
 # 3.8.1-beta.7
 
 - Pendant le délai d’entrée, Home Assistant affiche « En attente » (`pending`). Une lecture confirmant le désarmement suffit à quitter cet état si le message du clavier manque. Une alarme active reste prioritaire.
@@ -7,7 +13,7 @@
 
 # 3.8.1-beta.6
 
-- **Avant la mise à jour**, vérifier les automatisations et les cartes qui utilisent `Connection uptime`. Son identifiant reste le même. Sa valeur dans Home Assistant devient la date et l’heure de début de connexion. Le champ MQTT brut `uptime` reste en secondes. Voir le [guide de migration](DOCS.md).
+- **Avant la mise à jour**, vérifier les automatisations et les cartes qui utilisent `Connection uptime`. Son identifiant reste le même. Sa valeur dans Home Assistant devient la date et l’heure de début de connexion. Le champ MQTT brut `uptime` reste en secondes.
 - La section Diagnostic regroupe désormais huit entités, dont `PAI Status`. Des icônes identifient les compteurs et le statut. Les autres capteurs gardent les icônes natives.
 - Le nouveau compteur `Recovered reads` mesure les lectures d’état réussies à la deuxième tentative. La fréquence des lectures et les commandes d’alarme restent inchangées.
 - La fiche PRT3 affiche la version du connecteur PAI Enhanced.
